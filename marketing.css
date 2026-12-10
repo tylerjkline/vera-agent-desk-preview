@@ -710,6 +710,120 @@ summary strong {
   }
 }
 
-@media(max-width:380px){.scene{min-height:246px}}
-@media(max-width:350px){.scene{min-height:266px}}
-@media(max-width:330px){.scene{min-height:286px}}
+@media (max-width: 380px) {
+  .scene {
+    min-height: 246px;
+  }
+}
+@media (max-width: 350px) {
+  .scene {
+    min-height: 266px;
+  }
+}
+@media (max-width: 330px) {
+  .scene {
+    min-height: 286px;
+  }
+}
+.inquiry,
+.tech-details,
+.inquiry-link {
+  padding: clamp(18px, 3vw, 30px);
+  border: 1px solid #324254;
+  border-radius: 12px;
+  background: #101a26;
+}
+.inquiry,
+.inquiry label {
+  display: grid;
+  gap: 7px;
+}
+.inquiry {
+  gap: 16px;
+  position: relative;
+}
+.inquiry-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.inquiry input,
+.inquiry textarea {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #526278;
+  border-radius: 6px;
+  padding: 10px 12px;
+  background: #0b131e;
+  color: #edf4fa;
+  font: inherit;
+}
+.inquiry label {
+  font-weight: 550;
+  min-width: 0;
+  font-size: 14px;
+}
+.inquiry textarea {
+  resize: vertical;
+}
+.inquiry input::placeholder,
+.inquiry textarea::placeholder {
+  color: #a1afbf;
+}
+.inquiry .inquiry-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-weight: 400;
+}
+.inquiry-consent input {
+  width: 17px;
+  height: 17px;
+  flex: none;
+  accent-color: #b4ecd9;
+}
+.inquiry .button {
+  width: fit-content;
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 650;
+}
+.inquiry small {
+  color: #aac0ce;
+  line-height: 1.5;
+}
+.inquiry-trap {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.tech-details summary {
+  cursor: pointer;
+  justify-content: space-between;
+  padding: 0;
+  font-weight: 600;
+}
+.tech-details[open] summary {
+  margin-bottom: 15px;
+}
+.tech-details p + p {
+  margin-top: 12px;
+}
+.inquiry-link {
+  align-self: start;
+}
+@media (max-width: 620px) {
+  .inquiry-pair {
+    grid-template-columns: 1fr;
+  }
+  .inquiry {
+    padding: 16px;
+  }
+  .inquiry input,
+  .inquiry textarea {
+    font-size: 16px;
+  }
+}

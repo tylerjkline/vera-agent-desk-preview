@@ -8,7 +8,7 @@
       name="description"
       content="Manage your existing agent fleet, inspect reported activity, and switch approved IAM permissions boundaries for enrolled Bedrock agents."
     />
-    <title>Agent management for IT teams | Vera Agent Desk</title>
+    <title>Workflow dashboards for IT teams | Vera Agent Desk</title>
     <link
       rel="canonical"
       href="https://www.veraholdings.xyz/sites/vera-agent-desk/"
@@ -26,8 +26,8 @@
         <nav class="nav" aria-label="Main navigation">
           <a class="wide" href="./#workflow">Workflow</a
           ><a class="wide" href="./#integrations">Integrations</a
-          ><a class="button outline" href="mailto:veraholdingshq@gmail.com?subject=Agent%20Desk%20pilot"
-            >Discuss a pilot <span aria-hidden="true">↗</span></a
+          ><a class="button outline" href="https://www.veraholdings.xyz/sites/vera-agent-desk/#contact"
+            >Contact Vera <span aria-hidden="true">↗</span></a
           >
         </nav>
       </div>
@@ -37,52 +37,48 @@
         <div class="wrap hero-inner">
           <div>
             <p class="eyebrow">Agent management for IT teams &amp; MSPs</p>
-            <h1>Manage the agents you already run.</h1>
+            <h1>One dashboard for each workflow.</h1>
             <p class="lead">
-              See what your agents are doing and inspect their output. Change
-              which tools a connected agent can use, or switch a Bedrock
-              execution role to an approved permissions boundary.
+              Group the agents you already run around a job your team owns. See
+              who is working, what came back, and where someone needs to step
+              in.
             </p>
             <div class="actions">
-              <a class="button" href="demo.html">Follow a permission change →</a
-              ><a class="textlink" href="incident-replay.gif"
-                >Watch the replay ↗</a
-              >
+              <a class="button" href="#contact">Discuss your workflow →</a
+              ><a class="textlink" href="#workflow">Explore the dashboard</a>
             </div>
           </div>
           <section
             class="replay"
-            aria-label="Illustrative Bedrock permission change"
+            aria-label="Illustrative incident response workflow"
           >
             <div class="replay-top">
-              <span>Production / Service agent</span
-              ><small>Simulated change</small>
+              <span>Incident response</span><small>Sample workflow</small>
             </div>
             <div class="steps" role="group" aria-label="Choose a scene">
-              <button type="button" aria-pressed="true">Inventory</button
-              ><button type="button" aria-pressed="false">Profile</button
-              ><button type="button" aria-pressed="false">Request</button
-              ><button type="button" aria-pressed="false">Readback</button>
+              <button type="button" aria-pressed="true">Intake</button
+              ><button type="button" aria-pressed="false">Assign</button
+              ><button type="button" aria-pressed="false">Evidence</button
+              ><button type="button" aria-pressed="false">Handoff</button>
             </div>
             <div class="scene" aria-live="polite" aria-atomic="true">
               <div class="owner">
-                <small>09:20 · Platform engineering</small><b>Observed</b>
+                <small>09:20 · Service Desk Triage</small><b>Blocked</b>
               </div>
-              <h2>Find the deployed agent</h2>
+              <h2>A backup receipt is missing</h2>
               <p>
-                The customer’s Bedrock service agent already runs in production.
-                Its connector reports the boundary on its dedicated execution
-                role.
+                The service desk has an alert but no evidence the overnight
+                backup finished.
               </p>
               <dl>
-                <dt>Runtime</dt>
-                <dd>Amazon Bedrock</dd>
-                <dt>Observed profile</dt>
-                <dd>Operations</dd>
+                <dt>Ticket</dt>
+                <dd>INC 2048</dd>
+                <dt>Last verified backup</dt>
+                <dd>01:00 UTC</dd>
               </dl>
             </div>
             <div class="replay-controls">
-              <button type="button" class="next">Inspect profiles →</button
+              <button type="button" class="next">Assign the check →</button
               ><button type="button" class="play">▶ Play tour</button>
             </div>
             <noscript
@@ -96,13 +92,12 @@
       <section class="section" id="workflow">
         <div class="wrap split">
           <div>
-            <p class="eyebrow">Existing agent inventory</p>
-            <h2>Put an owner and a runtime behind each name.</h2>
+            <p class="eyebrow">Workflow dashboards</p>
+            <h2>A shared view of the job.</h2>
             <p>
-              Enroll a deployed agent, connect its reporting adapter, and
-              inspect its current work and latest output. Bedrock identities
-              with a paired permissions connector also report their team,
-              environment and observed profile.
+              Name a dashboard for the work and choose the agents involved. Open
+              an agent to inspect its assignment, latest report and evidence.
+              Give the next step to the right worker from the same workspace.
             </p>
           </div>
           <figure class="productshot">
@@ -123,7 +118,7 @@
       <section class="section" id="screens">
         <div class="wrap">
           <p class="eyebrow">Console screenshots · Sample data</p>
-          <h2>Inspect activity. Control the next change.</h2>
+          <h2>See the evidence behind the status.</h2>
           <div class="screenpair">
             <figure class="productshot">
               <a href="journal.webp"
@@ -178,26 +173,25 @@
       <section class="section" id="teams">
         <div class="wrap split">
           <div>
-            <p class="eyebrow">Teams and workflows</p>
-            <h2>Start with the fleet you own.</h2>
+            <p class="eyebrow">Example dashboards</p>
+            <h2>Organize work the way your team does.</h2>
           </div>
           <dl class="integrations">
             <div>
-              <dt>Managed service providers</dt>
+              <dt>Incident response</dt>
               <dd>
-                Map each enrolled client agent to an owner and inspect its
-                reports during a service review.
+                Bring triage, investigation and incident updates together for
+                the duty engineer.
               </dd>
             </div>
             <div>
-              <dt>Internal IT and platform teams</dt>
+              <dt>Release readiness</dt>
               <dd>
-                Switch a dedicated Bedrock execution role between approved
-                profiles when a maintenance window ends.
+                Review change evidence and see which check still needs an owner.
               </dd>
             </div>
             <div>
-              <dt>Business operations</dt>
+              <dt>Customer operations</dt>
               <dd>
                 Follow a pricing exception through research and correction using
                 reported agent outputs.
@@ -210,76 +204,78 @@
       <section class="section" id="integrations">
         <div class="wrap split">
           <div>
-            <p class="eyebrow">Integration coverage</p>
-            <h2>See what each connection supports.</h2>
+            <p class="eyebrow">Connections</p>
+            <h2>Bring your existing agents.</h2>
             <p>
-              These are technical preview interfaces. Customer runtime
-              validation is pending. Each permission change requires a paired
-              controller running in your environment.
+              Connect agents that report activity. Selected integrations can
+              also change an agent’s tools or access profile. Customer runtime
+              validation is pending.
             </p>
           </div>
-          <dl class="integrations">
-            <div>
-              <dt>Amazon Bedrock</dt>
-              <dd>
-                Dedicated execution role · Observe its attached boundary and
-                request a switch among approved profiles.
-              </dd>
-            </div>
-            <div>
-              <dt>Customer Python agents</dt>
-              <dd>
-                Tool permissions · Choose which registered tools the runtime can
-                call. Inspect the active profile after a change.
-              </dd>
-            </div>
-            <div>
-              <dt>OpenAI Agents SDK</dt>
-              <dd>Reporting · Run lifecycle and handoffs</dd>
-            </div>
-            <div>
-              <dt>LangChain &amp; LangGraph</dt>
-              <dd>Reporting · Async runs and selected results</dd>
-            </div>
-            <div>
-              <dt>Google ADK</dt>
-              <dd>Reporting · Runner events and final summaries</dd>
-            </div>
-            <div>
-              <dt>Claude Code</dt>
-              <dd>Reporting · Subagent starts and stops</dd>
-            </div>
-            <div>
-              <dt>Custom HTTP workers</dt>
-              <dd>
-                Reporting · Progress, blockers and results; optional assignment
-                polling
-              </dd>
-            </div>
-          </dl>
+          <details class="tech-details">
+            <summary>View supported connections</summary>
+            <dl class="integrations">
+              <div>
+                <dt>Amazon Bedrock</dt>
+                <dd>
+                  Dedicated execution role · Observe its attached boundary and
+                  request a switch among approved profiles.
+                </dd>
+              </div>
+              <div>
+                <dt>Customer Python agents</dt>
+                <dd>
+                  Tool permissions · Choose which registered tools the runtime
+                  can call. Inspect the active profile after a change.
+                </dd>
+              </div>
+              <div>
+                <dt>OpenAI Agents SDK</dt>
+                <dd>Reporting · Run lifecycle and handoffs</dd>
+              </div>
+              <div>
+                <dt>LangChain &amp; LangGraph</dt>
+                <dd>Reporting · Async runs and selected results</dd>
+              </div>
+              <div>
+                <dt>Google ADK</dt>
+                <dd>Reporting · Runner events and final summaries</dd>
+              </div>
+              <div>
+                <dt>Claude Code</dt>
+                <dd>Reporting · Subagent starts and stops</dd>
+              </div>
+              <div>
+                <dt>Custom HTTP workers</dt>
+                <dd>
+                  Reporting · Progress, blockers and results; optional
+                  assignment polling
+                </dd>
+              </div>
+            </dl>
+          </details>
         </div>
       </section>
-      <section class="section closeout">
+      <section class="section closeout" id="contact">
         <div class="wrap split">
           <div>
-            <p class="eyebrow">Pilot access</p>
-            <h2>Bring one deployed agent.</h2>
-          </div>
-          <div>
+            <p class="eyebrow">Talk to Vera</p>
+            <h2>What workflow would you start with?</h2>
             <p>
-              Identify its runtime, the team responsible for it, and the
-              activity you need to review. For the Bedrock pilot, bring an alias
-              with a dedicated execution role and two approved boundary
-              policies.
+              Tell us which agents are involved and what you need to see or
+              control. The Vera Agent Desk team will follow up by email.
             </p>
-            <div class="actions">
-              <a
-                class="button"
-                href="mailto:veraholdingshq@gmail.com?subject=Vera%20Agent%20Desk%20pilot"
-                >Discuss your pilot ↗</a
-              >
-            </div>
           </div>
+          <!-- inquiry:start -->
+          <div class="inquiry-link">
+            <a
+              class="button"
+              href="https://www.veraholdings.xyz/sites/vera-agent-desk/#contact"
+              >Open the inquiry form ↗</a
+            >
+          </div>
+          <!-- inquiry:end -->
+          
         </div>
       </section>
     </main>
@@ -287,8 +283,7 @@
     <footer>
       <div class="wrap foot">
         <a href="https://www.veraholdings.xyz">A Vera Holdings product ↗</a
-        ><a
-          href="mailto:veraholdingshq@gmail.com?subject=Vera%20Agent%20Desk%20pilot"
+        ><a href="https://www.veraholdings.xyz/sites/vera-agent-desk/#contact"
           >Contact the pilot team</a
         >
       </div>
