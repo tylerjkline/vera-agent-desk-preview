@@ -47,7 +47,7 @@ summary {
   justify-content: space-between;
 }
 .bar {
-  min-height: 76px;
+  min-height: 64px;
   gap: 20px;
 }
 .brand,
@@ -114,7 +114,7 @@ summary {
   grid-template-columns: 1fr 1.08fr;
   align-items: center;
   gap: 18px;
-  padding-block: clamp(60px, 7.8vw, 118px);
+  padding-block: clamp(32px, 4vw, 62px);
 }
 .eyebrow,
 .meta,
@@ -158,20 +158,20 @@ h3 {
   letter-spacing: -0.05em;
 }
 h1 {
-  font-size: clamp(49px, 5.5vw, 83px);
+  font-size: clamp(34px, 4.1vw, 54px);
   font-weight: 600;
-  max-width: 12ch;
+  max-width: 17ch;
   margin: 22px 0;
 }
 h2 {
-  font-size: clamp(34px, 3.8vw, 55px);
+  font-size: clamp(26px, 3vw, 37px);
   font-weight: 570;
 }
 h3 {
   font-size: 22px;
 }
 .lead {
-  font-size: clamp(17px, 1.5vw, 20px);
+  font-size: clamp(16px, 1.1vw, 17px);
   color: #b8c2d1;
   max-width: 46ch;
 }
@@ -231,7 +231,7 @@ h3 {
   --c: #b29cf2;
 }
 .section {
-  padding-block: clamp(50px, 6vw, 86px);
+  padding-block: clamp(36px, 4vw, 56px);
   border-bottom: 1px solid #242c38;
 }
 .split {
@@ -406,7 +406,7 @@ summary strong {
     padding: 6px 10px;
   }
   .hero-inner {
-    padding-block: 42px;
+    padding-block: 27px;
   }
   .legend {
     gap: 10px;
@@ -510,5 +510,201 @@ summary strong {
   }
   .productshot figcaption {
     padding: 12px;
+  }
+}
+.replay {
+  --accent: #f2c58a;
+  min-width: 0;
+  border: 1px solid #35445b;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #182637, #101925 80%);
+  box-shadow: 0 15px 60px #02070e55;
+  overflow: hidden;
+}
+.replay-top,
+.owner,
+.replay-controls,
+.steps {
+  display: flex;
+  align-items: center;
+}
+.replay-top,
+.owner {
+  justify-content: space-between;
+  gap: 8px;
+}
+.replay-top {
+  padding: 14px 20px;
+  background: #0c1520;
+  font-weight: 650;
+  font-size: 14px;
+}
+.replay-top small,
+.owner small,
+.scene dt,
+.steps button {
+  font:
+    550 12px/1.45 Consolas,
+    monospace;
+}
+.replay-top small,
+.scene dt {
+  color: #afbed1;
+}
+.steps {
+  padding: 0 16px;
+  gap: 4px;
+  border-bottom: 1px solid #334052;
+}
+.steps button,
+.play {
+  border: 0;
+  background: transparent;
+  color: #c1cbdb;
+}
+.steps button {
+  flex: 1;
+  padding: 12px 0;
+  border-bottom: 2px solid transparent;
+}
+.steps button[aria-pressed="true"] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.replay button {
+  cursor: pointer;
+}
+.scene {
+  padding: 19px 22px 14px;
+  min-height: 205px;
+}
+.owner {
+  color: #c8dfed;
+}
+.owner b {
+  color: var(--accent);
+  background: #0f1823;
+  border: 1px solid #415364;
+  border-radius: 20px;
+  padding: 2px 8px;
+  font-size: 11px;
+}
+.scene h2 {
+  font-size: clamp(20px, 2.1vw, 27px);
+  margin: 12px 0 7px;
+  line-height: 1.15;
+}
+.scene p {
+  font-size: 15px;
+  color: #c1cbdb;
+  min-height: 3em;
+}
+.scene dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 3px 20px;
+  border-left: 2px solid var(--accent);
+  padding-left: 12px;
+  margin: 12px 0 0;
+}
+.scene dd {
+  margin: 0;
+  font:
+    600 13px/1.45 Consolas,
+    monospace;
+  color: #eff6fa;
+}
+.replay-controls {
+  gap: 8px;
+  padding: 12px 20px;
+  border-top: 1px solid #304050;
+}
+.next,
+.play {
+  font: 600 13px/1.4 inherit;
+  font-family: inherit;
+  font-weight: 650;
+  min-height: 38px;
+  padding: 8px 13px;
+}
+.next {
+  background: #bef0da;
+  color: #112822;
+  border: 0;
+  border-radius: 6px;
+}
+.play {
+  margin-left: auto;
+}
+.replay-link {
+  margin: 16px 0;
+}
+.replay[data-step="1"] {
+  --accent: #acd3ff;
+}
+.replay[data-step="2"] {
+  --accent: #99e6ca;
+}
+.replay[data-step="3"] {
+  --accent: #cdc1f4;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .button,
+  .next,
+  .steps button,
+  .play,
+  .productshot {
+    transition:
+      background-color 0.2s,
+      color 0.2s,
+      border-color 0.2s,
+      box-shadow 0.2s,
+      transform 0.2s;
+  }
+  .button:hover,
+  .next:hover {
+    transform: translateY(-1px);
+  }
+  .productshot:focus-within,
+  .productshot:hover {
+    border-color: #6e928f;
+  }
+  .entry[open] .detail {
+    animation: scene-in 0.22s ease-out;
+  }
+  @keyframes scene-in {
+    from {
+      opacity: 0.25;
+      transform: translateY(4px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+@media (max-width: 600px) {
+  .replay-top,
+  .replay-controls {
+    padding: 10px 12px;
+  }
+  .scene {
+    padding: 14px;
+    min-height: 220px;
+  }
+  .hero .actions {
+    margin-top: 16px;
+  }
+  .hero h1 {
+    margin: 12px 0;
+  }
+  .steps {
+    padding: 0 8px;
+  }
+  .hero-inner {
+    gap: 22px;
+  }
+  .hero .lead {
+    line-height: 1.5;
   }
 }

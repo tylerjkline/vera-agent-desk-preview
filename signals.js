@@ -1,63 +1,110 @@
-// Three ribbons represent the three reporting agents in the illustrative workflow.
-const canvas = document.querySelector("canvas[data-signals]");
-function paint() {
-  const box = canvas.getBoundingClientRect();
-  const scale = Math.min(window.devicePixelRatio || 1, 2);
-  canvas.width = Math.round(box.width * scale);
-  canvas.height = Math.round(box.height * scale);
-  const ctx = canvas.getContext("2d");
-  if (!ctx || !canvas.width || !canvas.height) return;
-  ctx.scale(canvas.width / 650, canvas.height / 365);
-  const palette = [
-    [113, 237, 236],
-    [97, 164, 255],
-    [166, 130, 255],
+const replay = document.querySelector(".replay");
+if (replay) {
+  const scenes = [
+    [
+      "09:20 · Service Desk Triage",
+      "Blocked",
+      "Backup receipt missing",
+      "The 03:00 window closed. Triage has one verified recovery point, from 01:00.",
+      "Last verified",
+      "01:00 UTC",
+      "03:00 receipt",
+      "Missing",
+      "Assign analyst →",
+    ],
+    [
+      "09:22 · Duty engineer",
+      "Assigned",
+      "Direct the backup analyst",
+      "Ask Backup Analyst to reconcile the scheduler and storage records before anyone updates the client.",
+      "Worker",
+      "Backup Analyst",
+      "Assignment",
+      "Verify job B2048",
+      "Inspect receipt →",
+    ],
+    [
+      "09:23 · Backup Analyst",
+      "Verified",
+      "Two records, one recovery point",
+      "The analyst matches the job receipt to a stored recovery point. The monitoring feed arrived late.",
+      "Scheduler / B2048",
+      "Completed · 03:14 UTC",
+      "Storage receipt",
+      "Matched · 03:14 UTC",
+      "Prepare brief →",
+    ],
+    [
+      "09:25 · Incident Scribe",
+      "In review",
+      "Engineer brief prepared",
+      "The draft records the verified recovery point and flags the delayed feed for follow-up. The engineer owns the client update.",
+      "Recovery point",
+      "Verified · 03:14 UTC",
+      "Client update",
+      "Draft · awaiting review",
+      "Start again ↺",
+    ],
   ];
-  function point(t, v, band) {
-    const phase = t * 6.6 + band * 0.45;
-    const bump = Math.exp(-Math.pow((t - 0.53) * 2.8, 2));
-    const x = 5 + 635 * t + v * 22 * Math.sin(phase);
-    const y =
-      138 +
-      band * 43 -
-      22 * t +
-      Math.sin(phase) * 58 +
-      v * (10 + bump * 27) * Math.cos(phase + 0.6) +
-      bump * 24 * Math.sin(v * 2.6 + phase);
-    return [x, y];
+  const panel = replay.querySelector(".scene"),
+    next = replay.querySelector(".next"),
+    play = replay.querySelector(".play"),
+    tabs = [...replay.querySelectorAll(".steps button")];
+  const nodes = [
+    ...panel.querySelectorAll(".owner small,.owner b,h2,p,dt,dd"),
+    next,
+  ];
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  let index = 0,
+    timer = null;
+  function stop() {
+    clearTimeout(timer);
+    timer = null;
+    play.textContent = index === 3 ? "↺ Replay tour" : "▶ Play tour";
   }
-  palette
-    .slice()
-    .reverse()
-    .forEach((rgb, i) => {
-      const band = 2 - i;
-      for (let j = 0; j <= 48; j++) {
-        const v = j / 24 - 1;
-        ctx.beginPath();
-        for (let k = 0; k <= 190; k++) {
-          const p = point(k / 190, v, band);
-          if (k) ctx.lineTo(...p);
-          else ctx.moveTo(...p);
-        }
-        ctx.strokeStyle =
-          "rgba(" + rgb + "," + (0.17 + 0.5 * Math.pow(Math.abs(v), 4)) + ")";
-        ctx.lineWidth = j === 0 || j === 48 ? 1.8 : 0.72;
-        ctx.stroke();
-      }
-      for (let k = 3; k < 115; k += 2) {
-        ctx.beginPath();
-        for (let j = 0; j <= 24; j++) {
-          const p = point(k / 115, j / 12 - 1, band);
-          if (j) ctx.lineTo(...p);
-          else ctx.moveTo(...p);
-        }
-        ctx.strokeStyle = "rgba(" + rgb + ",.18)";
-        ctx.lineWidth = 0.65;
-        ctx.stroke();
-      }
-    });
-}
-if (canvas) {
-  paint();
-  new ResizeObserver(paint).observe(canvas);
+  function show(i) {
+    index = i;
+    replay.dataset.step = i;
+    nodes.forEach((node, n) => (node.textContent = scenes[i][n]));
+    tabs.forEach((tab, n) => tab.setAttribute("aria-pressed", String(n === i)));
+    if (!reduced.matches)
+      panel.animate(
+        [
+          { opacity: 0.45, transform: "translateY(4px)" },
+          { opacity: 1, transform: "none" },
+        ],
+        { duration: 210, easing: "ease-out" },
+      );
+  }
+  function schedule() {
+    timer = setTimeout(() => {
+      show(index + 1);
+      if (index === 3) stop();
+      else schedule();
+    }, 4000);
+  }
+  play.onclick = () => {
+    if (timer !== null) {
+      stop();
+      return;
+    }
+    if (index === 3) show(0);
+    play.textContent = "Ⅱ Pause tour";
+    schedule();
+  };
+  tabs.forEach(
+    (tab, i) =>
+      (tab.onclick = () => {
+        show(i);
+        stop();
+      }),
+  );
+  next.onclick = () => {
+    show((index + 1) % scenes.length);
+    stop();
+  };
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) stop();
+  });
+  reduced.addEventListener("change", stop);
 }

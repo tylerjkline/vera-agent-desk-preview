@@ -39,17 +39,68 @@
             <p class="eyebrow">Agent operations for IT teams &amp; MSPs</p>
             <h1>Run your agents from one desk.</h1>
             <p class="lead">
-              When a client backup misses its window, see which agent owns the
-              ticket, what it found, and who can take the next step. Manage
-              service desk, platform, and business workflows across runtimes.
+              See which agent owns a ticket, inspect its evidence, and hand the
+              next step to the right worker.
             </p>
             <div class="actions">
               <a class="button" href="demo.html"
-                >Explore an IT incident <span aria-hidden="true">→</span></a
-              ><a class="textlink" href="#integrations">View integrations</a>
+                >Read the incident journal <span aria-hidden="true">→</span></a
+              ><a class="textlink" href="incident-replay.gif"
+                >Watch the GIF ↗</a
+              >
             </div>
           </div>
-          <figure class="productshot featured">
+          <section class="replay" aria-label="Interactive sample incident">
+            <div class="replay-top">
+              <span>Northbridge / INC 2048</span
+              ><small>Simulated incident</small>
+            </div>
+            <div class="steps" aria-label="Choose a scene">
+              <button type="button" aria-pressed="true">Triage</button
+              ><button type="button" aria-pressed="false">Assign</button
+              ><button type="button" aria-pressed="false">Verify</button
+              ><button type="button" aria-pressed="false">Brief</button>
+            </div>
+            <div class="scene" aria-live="polite">
+              <div class="owner">
+                <small>09:20 · Service Desk Triage</small><b>Blocked</b>
+              </div>
+              <h2>Backup receipt missing</h2>
+              <p>
+                The 03:00 window closed. Triage has one verified recovery point,
+                from 01:00.
+              </p>
+              <dl>
+                <dt>Last verified</dt>
+                <dd>01:00 UTC</dd>
+                <dt>03:00 receipt</dt>
+                <dd>Missing</dd>
+              </dl>
+            </div>
+            <div class="replay-controls">
+              <button type="button" class="next">Assign analyst →</button
+              ><button type="button" class="play">▶ Play tour</button>
+            </div>
+            <noscript
+              ><p>
+                <a href="demo.html">Read the full incident walkthrough</a>
+              </p></noscript
+            >
+          </section>
+        </div>
+      </section>
+      <section class="section" id="workflow">
+        <div class="wrap split">
+          <div>
+            <p class="eyebrow">Inside the workspace</p>
+            <h2>Inspect the fleet behind the ticket.</h2>
+            <p>
+              The fleet view puts each agent’s runtime, current assignment and
+              last report together. Open the sample workspace screenshot to see
+              what the operator knew at 09:22.
+            </p>
+          </div>
+          <figure class="productshot">
             <a
               href="fleet.webp"
               aria-label="Open the full-size agent fleet screenshot"
@@ -64,75 +115,6 @@
               ><a href="fleet.webp">Full size ↗</a>
             </figcaption>
           </figure>
-        </div>
-      </section>
-      <section class="section" id="workflow">
-        <div class="wrap split">
-          <div>
-            <p class="eyebrow">Inside the workspace</p>
-            <h2>Follow a service escalation.</h2>
-            <p>
-              A client’s overnight backup has no receipt. Open the run entries
-              to follow the escalation from a service desk alert to a recovery
-              recommendation.
-            </p>
-          </div>
-          <div class="panel">
-            <div class="panelhead">
-              <span>Incident journal</span
-              ><span class="meta">Sample / INC 2048</span>
-            </div>
-            <details class="entry" open>
-              <summary>
-                <time>09:20</time><strong>Service Desk Triage</strong
-                ><span class="chip wait">Blocked</span>
-              </summary>
-              <div class="detail">
-                <p>
-                  The scheduled backup window closed with no receipt for
-                  Northbridge. Triage needs an independent job history before
-                  updating the ticket.
-                </p>
-                <blockquote>
-                  Last verified recovery point: 01:00. The 03:00 receipt is
-                  missing.
-                </blockquote>
-              </div>
-            </details>
-            <details class="entry">
-              <summary>
-                <time>09:23</time><strong>Backup Analyst</strong
-                ><span class="chip">Completed</span>
-              </summary>
-              <div class="detail">
-                <p>
-                  The analyst compared the scheduler receipt with the backup
-                  storage record. Both identify a successful 03:14 recovery
-                  point.
-                </p>
-                <blockquote>
-                  Evidence attached: job B2048 completed at 03:14. The reporting
-                  feed was delayed.
-                </blockquote>
-              </div>
-            </details>
-            <details class="entry">
-              <summary>
-                <time>09:25</time><strong>Incident Scribe</strong
-                ><span class="chip">Completed</span>
-              </summary>
-              <div class="detail">
-                <p>
-                  The scribe prepared the client update and handed it to the
-                  duty engineer.
-                </p>
-                <blockquote>
-                  Draft ready for review. Recovery point verified; delayed
-                  monitoring receipt remains open.
-                </blockquote>
-              </div>
-            </details>
-          </div>
         </div>
       </section>
       <section class="section" id="screens">
@@ -289,5 +271,6 @@
         >
       </div>
     </footer>
+    <script src="signals.js" defer></script>
   </body>
 </html>
