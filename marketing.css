@@ -576,7 +576,7 @@ summary strong {
 }
 .scene {
   padding: 19px 22px 14px;
-  min-height: 205px;
+  min-height: 210px;
 }
 .owner {
   color: #c8dfed;
@@ -621,7 +621,8 @@ summary strong {
 }
 .next,
 .play {
-  font: 600 13px/1.4 inherit;
+  font-size: 13px;
+  line-height: 1.4;
   font-family: inherit;
   font-weight: 650;
   min-height: 38px;
@@ -708,3 +709,7 @@ summary strong {
     line-height: 1.5;
   }
 }
+
+@media(max-width:380px){.scene{min-height:246px}}
+@media(max-width:350px){.scene{min-height:266px}}
+@media(max-width:330px){.scene{min-height:286px}}
