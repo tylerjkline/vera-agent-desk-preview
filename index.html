@@ -9,7 +9,10 @@
       content="Track agent assignments, inspect blockers and review the outputs your workers report."
     />
     <title>Agent operations | Vera Agent Desk</title>
-    <link rel="canonical" href="https://www.veraholdings.xyz/sites/vera-agent-desk/" />
+    <link
+      rel="canonical"
+      href="https://www.veraholdings.xyz/sites/vera-agent-desk/"
+    />
     <link rel="icon" href="mark.png" />
     <link rel="stylesheet" href="marketing.css" />
   </head>
@@ -45,16 +48,20 @@
               ><a class="textlink" href="#integrations">View integrations</a>
             </div>
           </div>
-          <figure class="signal">
-            <figcaption class="technical meta">
-              <span>Agent activity</span><span>Illustrative signal map</span>
+          <figure class="productshot featured">
+            <a
+              href="fleet.webp"
+              aria-label="Open the full-size agent fleet screenshot"
+              ><img
+                src="fleet.webp"
+                width="1980"
+                height="1395"
+                alt="Inventory Watch reports a price discrepancy. Market Pricing is working and Website Studio is idle."
+            /></a>
+            <figcaption>
+              <span>Fleet overview · Sample workspace</span
+              ><a href="fleet.webp">Full size ↗</a>
             </figcaption>
-            <canvas data-signals aria-hidden="true"></canvas>
-            <div class="legend">
-              <span class="inventory">Inventory</span
-              ><span class="pricing">Pricing</span
-              ><span class="publisher">Publishing</span>
-            </div>
           </figure>
         </div>
       </section>
@@ -123,6 +130,60 @@
           </div>
         </div>
       </section>
+      <section class="section" id="screens">
+        <div class="wrap">
+          <p class="eyebrow">Console screenshots · Sample data</p>
+          <h2>From blocker to next assignment.</h2>
+          <div class="screenpair">
+            <figure class="productshot">
+              <a href="journal.webp"
+                ><img
+                  loading="lazy"
+                  src="journal.webp"
+                  width="1275"
+                  height="1013"
+                  alt="Run evidence showing the claimed assignment, source comparison and reported conflict."
+              /></a>
+              <figcaption>
+                <div>
+                  <h3>Read the evidence</h3>
+                  <p>
+                    Inventory Watch records the two conflicting prices and the
+                    step that stopped publication.
+                  </p>
+                </div>
+                <a href="journal.webp" aria-label="Open full-size run evidence"
+                  >↗</a
+                >
+              </figcaption>
+            </figure>
+            <figure class="productshot">
+              <a href="assignment.webp"
+                ><img
+                  loading="lazy"
+                  src="assignment.webp"
+                  width="1275"
+                  height="1013"
+                  alt="Direct an agent dialog addressed to Market Pricing with a request to confirm the approved revision."
+              /></a>
+              <figcaption>
+                <div>
+                  <h3>Direct the next worker</h3>
+                  <p>
+                    Select Market Pricing and specify the handoff: confirm the
+                    price and return its revision ID.
+                  </p>
+                </div>
+                <a
+                  href="assignment.webp"
+                  aria-label="Open full-size assignment screenshot"
+                  >↗</a
+                >
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
       <section class="section" id="integrations">
         <div class="wrap split">
           <div>
@@ -181,7 +242,7 @@
         </div>
       </section>
     </main>
-    <script src="signals.js" defer></script>
+
     <footer>
       <div class="wrap foot">
         <a href="https://www.veraholdings.xyz">A Vera Holdings product ↗</a
