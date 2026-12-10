@@ -6,9 +6,9 @@
     <meta name="theme-color" content="#090d14" />
     <meta
       name="description"
-      content="Track agent assignments, inspect blockers and review the outputs your workers report."
+      content="Agent fleet management for IT service teams, managed service providers and business operations. Track tickets, inspect reported evidence and direct the next worker."
     />
-    <title>Agent operations | Vera Agent Desk</title>
+    <title>Agent management for IT teams | Vera Agent Desk</title>
     <link
       rel="canonical"
       href="https://www.veraholdings.xyz/sites/vera-agent-desk/"
@@ -36,15 +36,16 @@
       <section class="hero">
         <div class="wrap hero-inner">
           <div>
-            <p class="eyebrow">AI agent operations</p>
-            <h1>See where agent work stands.</h1>
+            <p class="eyebrow">Agent operations for IT teams &amp; MSPs</p>
+            <h1>Run your agents from one desk.</h1>
             <p class="lead">
-              Track assignments across runtimes, find the worker that needs a
-              decision, and read the result it handed back.
+              When a client backup misses its window, see which agent owns the
+              ticket, what it found, and who can take the next step. Manage
+              service desk, platform, and business workflows across runtimes.
             </p>
             <div class="actions">
               <a class="button" href="demo.html"
-                >Explore the walkthrough <span aria-hidden="true">→</span></a
+                >Explore an IT incident <span aria-hidden="true">→</span></a
               ><a class="textlink" href="#integrations">View integrations</a>
             </div>
           </div>
@@ -56,7 +57,7 @@
                 src="fleet.webp"
                 width="1980"
                 height="1395"
-                alt="Inventory Watch reports a price discrepancy. Market Pricing is working and Website Studio is idle."
+                alt="Service Desk Triage is blocked, Backup Analyst is working, and Change Review has reported its findings."
             /></a>
             <figcaption>
               <span>Fleet overview · Sample shift at 09:22</span
@@ -69,61 +70,65 @@
         <div class="wrap split">
           <div>
             <p class="eyebrow">Inside the workspace</p>
-            <h2>Follow a blocked handoff.</h2>
+            <h2>Follow a service escalation.</h2>
             <p>
-              Two prices for one SKU. Three workers involved. Open a run in this
-              fictional journal to see who found the discrepancy, who resolved
-              it, and what changed.
+              A client’s overnight backup has no receipt. Open the run entries
+              to follow the escalation from a service desk alert to a recovery
+              recommendation.
             </p>
           </div>
           <div class="panel">
             <div class="panelhead">
-              <span>Run journal</span><span class="meta">Sample / SKU A17</span>
+              <span>Incident journal</span
+              ><span class="meta">Sample / INC 2048</span>
             </div>
             <details class="entry" open>
               <summary>
-                <time>09:20</time><strong>Inventory agent</strong
+                <time>09:20</time><strong>Service Desk Triage</strong
                 ><span class="chip wait">Blocked</span>
               </summary>
               <div class="detail">
                 <p>
-                  The catalog lists SKU A17 at $185. The storefront draft lists
-                  it at $205. The agent paused publication.
+                  The scheduled backup window closed with no receipt for
+                  Northbridge. Triage needs an independent job history before
+                  updating the ticket.
                 </p>
                 <blockquote>
-                  Two sources disagree. Identify the approved price before
-                  publishing.
+                  Last verified recovery point: 01:00. The 03:00 receipt is
+                  missing.
                 </blockquote>
               </div>
             </details>
             <details class="entry">
               <summary>
-                <time>09:23</time><strong>Pricing agent</strong
+                <time>09:23</time><strong>Backup Analyst</strong
                 ><span class="chip">Completed</span>
               </summary>
               <div class="detail">
                 <p>
-                  The pricing agent traced the catalog entry to the approved
-                  revision. The storefront draft was one revision behind.
+                  The analyst compared the scheduler receipt with the backup
+                  storage record. Both identify a successful 03:14 recovery
+                  point.
                 </p>
                 <blockquote>
-                  Revision P17 lists $185. The storefront draft references P16.
+                  Evidence attached: job B2048 completed at 03:14. The reporting
+                  feed was delayed.
                 </blockquote>
               </div>
             </details>
             <details class="entry">
               <summary>
-                <time>09:25</time><strong>Publishing worker</strong
+                <time>09:25</time><strong>Incident Scribe</strong
                 ><span class="chip">Completed</span>
               </summary>
               <div class="detail">
                 <p>
-                  The publishing worker corrected the draft and returned it for
-                  release review.
+                  The scribe prepared the client update and handed it to the
+                  duty engineer.
                 </p>
                 <blockquote>
-                  Draft A17 updated to $185 against P17. Ready for release
-                  review.
+                  Draft ready for review. Recovery point verified; delayed
+                  monitoring receipt remains open.
                 </blockquote>
               </div>
             </details>
@@ -142,14 +147,14 @@
                   src="journal.webp"
                   width="1275"
                   height="1013"
-                  alt="Run evidence showing the claimed assignment, source comparison and reported conflict."
+                  alt="Incident journal with triage timestamps and missing backup receipt."
               /></a>
               <figcaption>
                 <div>
                   <h3>Read the evidence</h3>
                   <p>
-                    Inventory Watch records the two conflicting prices and the
-                    step that stopped publication.
+                    Service Desk Triage records which backup receipt is missing
+                    and the last recovery point it could verify.
                   </p>
                 </div>
                 <a href="journal.webp" aria-label="Open full-size run evidence"
@@ -164,14 +169,14 @@
                   src="assignment.webp"
                   width="1275"
                   height="1013"
-                  alt="Direct an agent dialog addressed to Market Pricing with a request to confirm the approved revision."
+                  alt="Assignment addressed to Backup Analyst requesting the last verified recovery point."
               /></a>
               <figcaption>
                 <div>
                   <h3>Direct the next worker</h3>
                   <p>
-                    Select Market Pricing and specify the handoff: confirm the
-                    price and return its revision ID.
+                    Assign Backup Analyst to compare the scheduler and storage
+                    records and return a verified recovery point.
                   </p>
                 </div>
                 <a
@@ -182,6 +187,38 @@
               </figcaption>
             </figure>
           </div>
+        </div>
+      </section>
+      <section class="section" id="teams">
+        <div class="wrap split">
+          <div>
+            <p class="eyebrow">Teams and workflows</p>
+            <h2>Start where handoffs cost time.</h2>
+          </div>
+          <dl class="integrations">
+            <div>
+              <dt>Managed service providers</dt>
+              <dd>
+                Follow a client ticket from intake through investigation to an
+                engineer’s review.
+              </dd>
+            </div>
+            <div>
+              <dt>Internal IT &amp; platform teams</dt>
+              <dd>
+                See which worker gathered change evidence, which check is
+                pending, and who owns the release decision.
+              </dd>
+            </div>
+            <div>
+              <dt>Business operations</dt>
+              <dd>
+                Trace a quote discrepancy or a customer request through
+                research, reconciliation and a documented handoff.
+                <a href="demo.html#business">See a pricing example</a>
+              </dd>
+            </div>
+          </dl>
         </div>
       </section>
       <section class="section" id="integrations">

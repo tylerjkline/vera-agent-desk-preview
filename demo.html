@@ -6,9 +6,9 @@
     <meta name="theme-color" content="#090d14" />
     <meta
       name="description"
-      content="Review a fictional three-agent handoff from blocker to corrected draft."
+      content="Follow a sample IT service escalation and compare it with a business operations handoff."
     />
-    <title>Follow a pricing handoff | Vera Agent Desk</title>
+    <title>IT incident walkthrough | Vera Agent Desk</title>
     <link
       rel="canonical"
       href="https://www.veraholdings.xyz/sites/vera-agent-desk/demo.html"
@@ -35,10 +35,12 @@
     <main class="wrap" id="main">
       <section class="demo-title">
         <p class="eyebrow">Illustrative walkthrough</p>
-        <h1>One price change. Three agents.</h1>
+        <h1>From backup alert to engineer handoff.</h1>
         <p class="lead">
-          A storefront update is due. Open each run to follow the evidence from
-          the first price discrepancy to a corrected draft.
+          Northbridge’s overnight backup window has closed. The service desk
+          needs evidence before telling the client whether the job finished.
+          Follow the sample incident, then compare it with a
+          <a href="#business">business operations workflow</a>.
         </p>
       </section>
       <figure class="productshot demoshot">
@@ -55,6 +57,69 @@
         </figcaption>
       </figure>
       <div class="demo-body">
+        <div class="panel">
+          <div class="panelhead">
+            <span>Incident journal</span
+            ><span class="meta">Sample / INC 2048</span>
+          </div>
+          <details class="entry" open>
+            <summary>
+              <time>09:20</time><strong>Service Desk Triage</strong
+              ><span class="chip wait">Blocked</span>
+            </summary>
+            <div class="detail">
+              <p>
+                The scheduled backup window closed with no receipt for
+                Northbridge. Triage needs an independent job history before
+                updating the ticket.
+              </p>
+              <blockquote>
+                Last verified recovery point: 01:00. The 03:00 receipt is
+                missing.
+              </blockquote>
+            </div>
+          </details>
+          <details class="entry">
+            <summary>
+              <time>09:23</time><strong>Backup Analyst</strong
+              ><span class="chip">Completed</span>
+            </summary>
+            <div class="detail">
+              <p>
+                The analyst compared the scheduler receipt with the backup
+                storage record. Both identify a successful 03:14 recovery point.
+              </p>
+              <blockquote>
+                Evidence attached: job B2048 completed at 03:14. The reporting
+                feed was delayed.
+              </blockquote>
+            </div>
+          </details>
+          <details class="entry">
+            <summary>
+              <time>09:25</time><strong>Incident Scribe</strong
+              ><span class="chip">Completed</span>
+            </summary>
+            <div class="detail">
+              <p>
+                The scribe prepared the client update and handed it to the duty
+                engineer.
+              </p>
+              <blockquote>
+                Draft ready for review. Recovery point verified; delayed
+                monitoring receipt remains open.
+              </blockquote>
+            </div>
+          </details>
+        </div>
+        <section class="demo-title" id="business">
+          <p class="eyebrow">Business operations example</p>
+          <h2>Reconcile a pricing discrepancy.</h2>
+          <p>
+            The same journal can track a catalog correction from the first
+            conflicting price to a revised draft.
+          </p>
+        </section>
         <div class="panel">
           <div class="panelhead">
             <span>Run journal</span><span class="meta">Sample / SKU A17</span>
