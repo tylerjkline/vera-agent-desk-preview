@@ -6,9 +6,9 @@
     <meta name="theme-color" content="#090d14" />
     <meta
       name="description"
-      content="Follow a sample IT service escalation and compare it with a business operations handoff."
+      content="Follow an illustrative Bedrock execution role boundary change from enrolled agent to AWS readback."
     />
-    <title>IT incident walkthrough | Vera Agent Desk</title>
+    <title>Bedrock permission walkthrough | Vera Agent Desk</title>
     <link
       rel="canonical"
       href="https://www.veraholdings.xyz/sites/vera-agent-desk/demo.html"
@@ -34,87 +34,113 @@
     </header>
     <main class="wrap" id="main">
       <section class="demo-title">
-        <p class="eyebrow">Illustrative walkthrough</p>
-        <h1>From backup alert to engineer handoff.</h1>
+        <p class="eyebrow">Illustrative walkthrough · Amazon Bedrock</p>
+        <h1>Change a deployed agent’s boundary.</h1>
         <p class="lead">
-          Northbridge’s overnight backup window has closed. The service desk
-          needs evidence before telling the client whether the job finished.
-          Follow the sample incident, then compare it with a
-          <a href="#business">business operations workflow</a>.
+          A maintenance window has ended. The platform owner wants the existing
+          service agent back on its Review profile. Follow the requested change
+          through to an IAM readback in this fictional customer workspace.
         </p>
       </section>
       <p class="replay-link">
-        <a href="incident-replay.gif">Watch the animated incident replay ↗</a>
+        <a href="./">Play the interactive change replay ↗</a>
       </p>
       <figure class="productshot demoshot">
-        <a href="fleet.webp"
+        <a href="assignment.webp"
           ><img
-            src="fleet.webp"
-            width="1980"
-            height="1395"
-            alt="Sample Agent Desk workspace with agent runtimes, reports and current assignments."
+            src="assignment.webp"
+            width="1275"
+            height="1013"
+            alt="Permissions editor for an existing Bedrock agent."
         /></a>
         <figcaption>
-          <span>Fleet overview at 09:22 · Illustrative data</span
-          ><a href="fleet.webp">Full size ↗</a>
+          <span>Permissions editor · Illustrative data</span
+          ><a href="assignment.webp">Full size ↗</a>
         </figcaption>
       </figure>
       <div class="demo-body">
         <div class="panel">
           <div class="panelhead">
-            <span>Incident journal</span
-            ><span class="meta">Sample / INC 2048</span>
+            <span>Change record</span
+            ><span class="meta">Sample / dedicated role</span>
           </div>
           <details class="entry" open>
             <summary>
-              <time>09:20</time><strong>Service Desk Triage</strong
-              ><span class="chip wait">Blocked</span>
+              <time>09:20</time><strong>Find the deployed agent</strong
+              ><span class="chip">Observed</span>
             </summary>
             <div class="detail">
               <p>
-                The scheduled backup window closed with no receipt for
-                Northbridge. Triage needs an independent job history before
-                updating the ticket.
+                The customer’s Bedrock service agent already runs in production.
+                Its connector reports the boundary on its dedicated execution
+                role.
               </p>
               <blockquote>
-                Last verified recovery point: 01:00. The 03:00 receipt is
-                missing.
+                Runtime: Amazon Bedrock. Observed profile: Operations.
               </blockquote>
             </div>
           </details>
           <details class="entry">
             <summary>
-              <time>09:23</time><strong>Backup Analyst</strong
-              ><span class="chip">Completed</span>
+              <time>09:21</time><strong>Choose an approved boundary</strong
+              ><span class="chip">Selected</span>
             </summary>
             <div class="detail">
               <p>
-                The analyst compared the scheduler receipt with the backup
-                storage record. Both identify a successful 03:14 recovery point.
+                The maintenance window is over. The operator selects the
+                customer’s narrower Review profile for this agent’s role.
+              </p>
+              <blockquote>Current: Operations. Requested: Review.</blockquote>
+            </div>
+          </details>
+          <details class="entry">
+            <summary>
+              <time>09:22</time><strong>Wait for the provider</strong
+              ><span class="chip">Pending</span>
+            </summary>
+            <div class="detail">
+              <p>
+                The connector checks the alias, role and approved policy
+                version, then requests the boundary change in the customer’s AWS
+                account.
               </p>
               <blockquote>
-                Evidence attached: job B2048 completed at 03:14. The reporting
-                feed was delayed.
+                Target: Dedicated agent role. Change request: Pending readback.
               </blockquote>
             </div>
           </details>
           <details class="entry">
             <summary>
-              <time>09:25</time><strong>Incident Scribe</strong
-              ><span class="chip">Completed</span>
+              <time>09:23</time><strong>Confirm the attached boundary</strong
+              ><span class="chip">Verified</span>
             </summary>
             <div class="detail">
               <p>
-                The scribe prepared the client update and handed it to the duty
-                engineer.
+                The connector reads the role again and finds Review attached.
+                The change record keeps the requested profile and observed
+                outcome.
               </p>
               <blockquote>
-                Draft ready for review. Recovery point verified; delayed
-                monitoring receipt remains open.
+                Requested profile: Review. Observed profile: Review · 09:23.
               </blockquote>
             </div>
           </details>
         </div>
+        <section class="demo-title">
+          <h2>What the readback proves</h2>
+          <p>
+            It records which permissions boundary AWS reported on the dedicated
+            role at that moment. The boundary caps identity-based permissions;
+            actual access also depends on IAM policies, resource policies and
+            organization controls. Separate Lambda execution roles have their
+            own permissions.
+          </p>
+          <p>
+            The customer administrator verifies that the role is exclusive to
+            the enrolled agent and approves the available boundary policies. AWS
+            credentials stay in the customer’s environment.
+          </p>
+        </section>
         <section class="demo-title" id="business">
           <p class="eyebrow">Business operations example</p>
           <h2>Reconcile a pricing discrepancy.</h2>

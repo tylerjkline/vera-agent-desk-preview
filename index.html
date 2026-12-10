@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#090d14" />
     <meta
       name="description"
-      content="Agent fleet management for IT service teams, managed service providers and business operations. Track tickets, inspect reported evidence and direct the next worker."
+      content="Manage your existing agent fleet, inspect reported activity, and switch approved IAM permissions boundaries for enrolled Bedrock agents."
     />
     <title>Agent management for IT teams | Vera Agent Desk</title>
     <link
@@ -36,54 +36,58 @@
       <section class="hero">
         <div class="wrap hero-inner">
           <div>
-            <p class="eyebrow">Agent operations for IT teams &amp; MSPs</p>
-            <h1>Run your agents from one desk.</h1>
+            <p class="eyebrow">Agent management for IT teams &amp; MSPs</p>
+            <h1>Manage the agents you already run.</h1>
             <p class="lead">
-              See which agent owns a ticket, inspect its evidence, and hand the
-              next step to the right worker.
+              See what your agents are doing and inspect their output. Change
+              which tools a connected agent can use, or switch a Bedrock
+              execution role to an approved permissions boundary.
             </p>
             <div class="actions">
-              <a class="button" href="demo.html"
-                >Read the incident journal <span aria-hidden="true">→</span></a
+              <a class="button" href="demo.html">Follow a permission change →</a
               ><a class="textlink" href="incident-replay.gif"
-                >Watch the GIF ↗</a
+                >Watch the replay ↗</a
               >
             </div>
           </div>
-          <section class="replay" aria-label="Interactive sample incident">
+          <section
+            class="replay"
+            aria-label="Illustrative Bedrock permission change"
+          >
             <div class="replay-top">
-              <span>Northbridge / INC 2048</span
-              ><small>Simulated incident</small>
+              <span>Production / Service agent</span
+              ><small>Simulated change</small>
             </div>
             <div class="steps" role="group" aria-label="Choose a scene">
-              <button type="button" aria-pressed="true">Triage</button
-              ><button type="button" aria-pressed="false">Assign</button
-              ><button type="button" aria-pressed="false">Verify</button
-              ><button type="button" aria-pressed="false">Brief</button>
+              <button type="button" aria-pressed="true">Inventory</button
+              ><button type="button" aria-pressed="false">Profile</button
+              ><button type="button" aria-pressed="false">Request</button
+              ><button type="button" aria-pressed="false">Readback</button>
             </div>
             <div class="scene" aria-live="polite" aria-atomic="true">
               <div class="owner">
-                <small>09:20 · Service Desk Triage</small><b>Blocked</b>
+                <small>09:20 · Platform engineering</small><b>Observed</b>
               </div>
-              <h2>Backup receipt missing</h2>
+              <h2>Find the deployed agent</h2>
               <p>
-                The 03:00 window closed. Triage has one verified recovery point,
-                from 01:00.
+                The customer’s Bedrock service agent already runs in production.
+                Its connector reports the boundary on its dedicated execution
+                role.
               </p>
               <dl>
-                <dt>Last verified</dt>
-                <dd>01:00 UTC</dd>
-                <dt>03:00 receipt</dt>
-                <dd>Missing</dd>
+                <dt>Runtime</dt>
+                <dd>Amazon Bedrock</dd>
+                <dt>Observed profile</dt>
+                <dd>Operations</dd>
               </dl>
             </div>
             <div class="replay-controls">
-              <button type="button" class="next">Assign analyst →</button
+              <button type="button" class="next">Inspect profiles →</button
               ><button type="button" class="play">▶ Play tour</button>
             </div>
             <noscript
               ><p>
-                <a href="demo.html">Read the full incident walkthrough</a>
+                <a href="demo.html">Read the permission change walkthrough</a>
               </p></noscript
             >
           </section>
@@ -92,26 +96,25 @@
       <section class="section" id="workflow">
         <div class="wrap split">
           <div>
-            <p class="eyebrow">Inside the workspace</p>
-            <h2>Inspect the fleet behind the ticket.</h2>
+            <p class="eyebrow">Existing agent inventory</p>
+            <h2>Put an owner and a runtime behind each name.</h2>
             <p>
-              The fleet view puts each agent’s runtime, current assignment and
-              last report together. Open the sample workspace screenshot to see
-              what the operator knew at 09:22.
+              Enroll a deployed agent, connect its reporting adapter, and
+              inspect its current work and latest output. Bedrock identities
+              with a paired permissions connector also report their team,
+              environment and observed profile.
             </p>
           </div>
           <figure class="productshot">
-            <a
-              href="fleet.webp"
-              aria-label="Open the full-size agent fleet screenshot"
+            <a href="fleet.webp"
               ><img
                 src="fleet.webp"
                 width="1980"
                 height="1395"
-                alt="Service Desk Triage is blocked, Backup Analyst is working, and Change Review has reported its findings."
+                alt="Agent inventory showing enrolled runtimes and reported work."
             /></a>
             <figcaption>
-              <span>Fleet overview · Sample shift at 09:22</span
+              <span>Agent inventory · Sample workspace</span
               ><a href="fleet.webp">Full size ↗</a>
             </figcaption>
           </figure>
@@ -120,7 +123,7 @@
       <section class="section" id="screens">
         <div class="wrap">
           <p class="eyebrow">Console screenshots · Sample data</p>
-          <h2>From blocker to next assignment.</h2>
+          <h2>Inspect activity. Control the next change.</h2>
           <div class="screenpair">
             <figure class="productshot">
               <a href="journal.webp"
@@ -129,17 +132,17 @@
                   src="journal.webp"
                   width="1275"
                   height="1013"
-                  alt="Incident journal with triage timestamps and missing backup receipt."
+                  alt="Individual agent run with timestamped progress and reported evidence."
               /></a>
               <figcaption>
                 <div>
-                  <h3>Read the evidence</h3>
+                  <h3>Read the run evidence</h3>
                   <p>
-                    Service Desk Triage records which backup receipt is missing
-                    and the last recovery point it could verify.
+                    Open the agent’s journal to see what it reported and when a
+                    decision became necessary.
                   </p>
                 </div>
-                <a href="journal.webp" aria-label="Open full-size run evidence"
+                <a href="journal.webp" aria-label="Open full-size run journal"
                   >↗</a
                 >
               </figcaption>
@@ -151,19 +154,20 @@
                   src="assignment.webp"
                   width="1275"
                   height="1013"
-                  alt="Assignment addressed to Backup Analyst requesting the last verified recovery point."
+                  alt="Runtime permission editor for a paired Bedrock agent."
               /></a>
               <figcaption>
                 <div>
-                  <h3>Direct the next worker</h3>
+                  <h3>Change the runtime boundary</h3>
                   <p>
-                    Assign Backup Analyst to compare the scheduler and storage
-                    records and return a verified recovery point.
+                    Inspect the observed profile, choose a customer-approved
+                    alternative, and track the request through provider
+                    readback.
                   </p>
                 </div>
                 <a
                   href="assignment.webp"
-                  aria-label="Open full-size assignment screenshot"
+                  aria-label="Open full-size permission editor"
                   >↗</a
                 >
               </figcaption>
@@ -175,29 +179,29 @@
         <div class="wrap split">
           <div>
             <p class="eyebrow">Teams and workflows</p>
-            <h2>Start where handoffs cost time.</h2>
+            <h2>Start with the fleet you own.</h2>
           </div>
           <dl class="integrations">
             <div>
               <dt>Managed service providers</dt>
               <dd>
-                Follow a client ticket from intake through investigation to an
-                engineer’s review.
+                Map each enrolled client agent to an owner and inspect its
+                reports during a service review.
               </dd>
             </div>
             <div>
-              <dt>Internal IT &amp; platform teams</dt>
+              <dt>Internal IT and platform teams</dt>
               <dd>
-                See which worker gathered change evidence, which check is
-                pending, and who owns the release decision.
+                Switch a dedicated Bedrock execution role between approved
+                profiles when a maintenance window ends.
               </dd>
             </div>
             <div>
               <dt>Business operations</dt>
               <dd>
-                Trace a quote discrepancy or a customer request through
-                research, reconciliation and a documented handoff.
-                <a href="demo.html#business">See a pricing example</a>
+                Follow a pricing exception through research and correction using
+                reported agent outputs.
+                <a href="demo.html#business">See the example</a>
               </dd>
             </div>
           </dl>
@@ -206,34 +210,51 @@
       <section class="section" id="integrations">
         <div class="wrap split">
           <div>
-            <p class="eyebrow">Integrations</p>
-            <h2>Connect the runtime you use.</h2>
+            <p class="eyebrow">Integration coverage</p>
+            <h2>See what each connection supports.</h2>
             <p>
-              Give each worker its own reporting key. These adapters are
-              implemented in the technical preview and await validation in a
-              customer environment.
+              These are technical preview interfaces. Customer runtime
+              validation is pending. Each permission change requires a paired
+              controller running in your environment.
             </p>
           </div>
           <dl class="integrations">
             <div>
-              <dt>OpenAI Agents SDK</dt>
-              <dd>Run lifecycle and handoffs</dd>
+              <dt>Amazon Bedrock</dt>
+              <dd>
+                Dedicated execution role · Observe its attached boundary and
+                request a switch among approved profiles.
+              </dd>
             </div>
             <div>
-              <dt>LangChain & LangGraph</dt>
-              <dd>Async runs and selected results</dd>
+              <dt>Customer Python agents</dt>
+              <dd>
+                Tool permissions · Choose which registered tools the runtime can
+                call. Inspect the active profile after a change.
+              </dd>
+            </div>
+            <div>
+              <dt>OpenAI Agents SDK</dt>
+              <dd>Reporting · Run lifecycle and handoffs</dd>
+            </div>
+            <div>
+              <dt>LangChain &amp; LangGraph</dt>
+              <dd>Reporting · Async runs and selected results</dd>
             </div>
             <div>
               <dt>Google ADK</dt>
-              <dd>Runner events and final summaries</dd>
+              <dd>Reporting · Runner events and final summaries</dd>
             </div>
             <div>
               <dt>Claude Code</dt>
-              <dd>Subagent starts and stops</dd>
+              <dd>Reporting · Subagent starts and stops</dd>
             </div>
             <div>
               <dt>Custom HTTP workers</dt>
-              <dd>Reported events and assignment polling</dd>
+              <dd>
+                Reporting · Progress, blockers and results; optional assignment
+                polling
+              </dd>
             </div>
           </dl>
         </div>
@@ -242,13 +263,14 @@
         <div class="wrap split">
           <div>
             <p class="eyebrow">Pilot access</p>
-            <h2>Bring one workflow.</h2>
+            <h2>Bring one deployed agent.</h2>
           </div>
           <div>
             <p>
-              Choose an assignment your team runs regularly. Identify the agent
-              that owns it and the output a reviewer should see. That’s enough
-              to scope a pilot.
+              Identify its runtime, the team responsible for it, and the
+              activity you need to review. For the Bedrock pilot, bring an alias
+              with a dedicated execution role and two approved boundary
+              policies.
             </p>
             <div class="actions">
               <a

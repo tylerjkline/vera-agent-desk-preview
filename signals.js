@@ -2,47 +2,47 @@ const replay = document.querySelector(".replay");
 if (replay) {
   const scenes = [
     [
-      "09:20 · Service Desk Triage",
-      "Blocked",
-      "Backup receipt missing",
-      "The 03:00 window closed. Triage has one verified recovery point, from 01:00.",
-      "Last verified",
-      "01:00 UTC",
-      "03:00 receipt",
-      "Missing",
-      "Assign analyst →",
+      "09:20 · Platform engineering",
+      "Observed",
+      "Find the deployed agent",
+      "The customer’s Bedrock service agent already runs in production. Its connector reports the boundary on its dedicated execution role.",
+      "Runtime",
+      "Amazon Bedrock",
+      "Observed profile",
+      "Operations",
+      "Inspect profiles →",
     ],
     [
-      "09:22 · Duty engineer",
-      "Assigned",
-      "Direct the backup analyst",
-      "Ask Backup Analyst to reconcile the scheduler and storage records before anyone updates the client.",
-      "Worker",
-      "Backup Analyst",
-      "Assignment",
-      "Verify job B2048",
-      "Inspect receipt →",
+      "09:21 · Workspace owner",
+      "Selected",
+      "Choose an approved boundary",
+      "The maintenance window is over. The operator selects the customer’s narrower Review profile for this agent’s role.",
+      "Current",
+      "Operations",
+      "Requested",
+      "Review",
+      "Request change →",
     ],
     [
-      "09:23 · Backup Analyst",
+      "09:22 · Customer connector",
+      "Pending",
+      "Wait for the provider",
+      "The connector checks the alias, role and approved policy version, then requests the boundary change in the customer’s AWS account.",
+      "Target",
+      "Dedicated agent role",
+      "Change request",
+      "Pending readback",
+      "Read provider state →",
+    ],
+    [
+      "09:23 · IAM readback",
       "Verified",
-      "Two records, one recovery point",
-      "The analyst matches the job receipt to a stored recovery point. The monitoring feed arrived late.",
-      "Scheduler / B2048",
-      "Completed · 03:14 UTC",
-      "Storage receipt",
-      "Matched · 03:14 UTC",
-      "Prepare brief →",
-    ],
-    [
-      "09:25 · Incident Scribe",
-      "In review",
-      "Engineer brief prepared",
-      "The draft records the verified recovery point and flags the delayed feed for follow-up. The engineer owns the client update.",
-      "Recovery point",
-      "Verified · 03:14 UTC",
-      "Client update",
-      "Draft · awaiting review",
+      "Confirm the attached boundary",
+      "The connector reads the role again and finds Review attached. The change record keeps the requested profile and observed outcome.",
+      "Requested profile",
+      "Review",
+      "Observed profile",
+      "Review · 09:23",
       "Start again ↺",
     ],
   ];
@@ -60,7 +60,7 @@ if (replay) {
   function stop() {
     clearTimeout(timer);
     timer = null;
-    play.textContent = index === 3 ? "↺ Replay tour" : "▶ Play tour";
+    play.textContent = index === 3 ? "â†º Replay tour" : "â–¶ Play tour";
   }
   function show(i) {
     index = i;
@@ -89,7 +89,7 @@ if (replay) {
       return;
     }
     if (index === 3) show(0);
-    play.textContent = "Ⅱ Pause tour";
+    play.textContent = "â…¡ Pause tour";
     schedule();
   };
   tabs.forEach(
