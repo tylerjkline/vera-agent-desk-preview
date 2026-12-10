@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Trace a blocked handoff | Vera Agent Desk</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        font:
+          16px/1.55 system-ui,
+          sans-serif;
+        color: #e8f3ef;
+        background: #091417;
+      }
+      body {
+        margin: auto;
+        max-width: 60rem;
+        padding: clamp(1rem, 5vw, 4rem);
+      }
+      header,
+      footer {
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        align-items: center;
+      }
+      a,
+      summary {
+        color: #98efd0;
+      }
+      small {
+        font:
+          600 0.8rem ui-monospace,
+          monospace;
+        color: #a0bbba;
+        letter-spacing: 0.07em;
+      }
+      h1 {
+        font-size: clamp(2.5rem, 6vw, 5.2rem);
+        line-height: 1.03;
+        letter-spacing: -0.055em;
+        max-width: 15ch;
+        margin: 0.35em 0;
+      }
+      p {
+        max-width: 64ch;
+        color: #c0d1cf;
+      }
+      details {
+        padding: 1.2rem;
+        background: #102227;
+        border: 1px solid #385254;
+        border-radius: 9px;
+        margin: 0.65rem 0;
+      }
+      summary {
+        cursor: pointer;
+        font-weight: 650;
+      }
+      strong {
+        color: #ffe3a6;
+      }
+      blockquote {
+        margin: 1rem 0;
+        border-left: 3px solid #78dbb7;
+        padding-left: 1rem;
+      }
+      footer {
+        margin-top: 2rem;
+        flex-wrap: wrap;
+      }
+      a:focus-visible,
+      summary:focus-visible {
+        outline: 3px solid #ffe3a6;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <b>Vera Agent Desk</b><small>INTERACTIVE PRODUCT WALKTHROUGH</small>
+    </header>
+    <main>
+      <h1>One price change. Three agents.</h1>
+      <p>
+        A catalog update is due before the storefront opens. Two prices
+        disagree. Follow the assignment from the first discrepancy to the final
+        handoff.
+      </p>
+      <small>FICTIONAL SCENARIO · SELECT A RUN TO INSPECT ITS EVIDENCE</small>
+      <details open>
+        <summary>09:08 · Inventory agent · Blocked</summary>
+        <p>
+          <strong>Needs a decision</strong> · SKU A17 lists at $185 in the
+          catalog and $205 in the storefront draft. The agent paused
+          publication.
+        </p>
+        <blockquote>
+          Output: “Two sources disagree. Identify the approved price before
+          publishing.”
+        </blockquote>
+        <p>
+          Operator action: assign the pricing agent to find the approved
+          revision.
+        </p>
+      </details>
+      <details>
+        <summary>09:12 · Pricing agent · Completed</summary>
+        <p>
+          The pricing agent matched the catalog to the approved revision and
+          returned the reference to the inventory team.
+        </p>
+        <blockquote>
+          Output: “Approved revision P17 lists $185. The storefront draft
+          references superseded revision P16.”
+        </blockquote>
+        <p>
+          Operator action: hand the revision reference to the publishing worker.
+        </p>
+      </details>
+      <details>
+        <summary>09:18 · Publishing worker · Completed</summary>
+        <p>
+          The worker reported a corrected draft. Its output identifies the SKU,
+          the agreed price and the revision used.
+        </p>
+        <blockquote>
+          Output: “Draft A17 updated to $185 against P17. Ready for release
+          review.”
+        </blockquote>
+        <p>
+          The run journal distinguishes a corrected draft from an actual public
+          release.
+        </p>
+      </details>
+      <h2>What would your team connect first?</h2>
+      <p>
+        Pick one repeatable assignment, one agent that can report events and one
+        result a reviewer is allowed to read. The pilot is designed to show the
+        job, the blocker and the handoff without copying a full prompt or
+        transcript.
+      </p>
+    </main>
+    <footer>
+      <a href="mailto:veraholdingshq@gmail.com?subject=Agent%20Desk%20pilot"
+        >Discuss a pilot</a
+      ><span>A Vera Holdings product</span>
+    </footer>
+  </body>
+</html>
