@@ -3,148 +3,194 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Trace a blocked handoff | Vera Agent Desk</title>
-    <style>
-      :root {
-        color-scheme: dark;
-        font:
-          16px/1.55 system-ui,
-          sans-serif;
-        color: #e8f3ef;
-        background: #091417;
-      }
-      body {
-        margin: auto;
-        max-width: 60rem;
-        padding: clamp(1rem, 5vw, 4rem);
-      }
-      header,
-      footer {
-        display: flex;
-        justify-content: space-between;
-        gap: 1rem;
-        align-items: center;
-      }
-      a,
-      summary {
-        color: #98efd0;
-      }
-      small {
-        font:
-          600 0.8rem ui-monospace,
-          monospace;
-        color: #a0bbba;
-        letter-spacing: 0.07em;
-      }
-      h1 {
-        font-size: clamp(2.5rem, 6vw, 5.2rem);
-        line-height: 1.03;
-        letter-spacing: -0.055em;
-        max-width: 15ch;
-        margin: 0.35em 0;
-      }
-      p {
-        max-width: 64ch;
-        color: #c0d1cf;
-      }
-      details {
-        padding: 1.2rem;
-        background: #102227;
-        border: 1px solid #385254;
-        border-radius: 9px;
-        margin: 0.65rem 0;
-      }
-      summary {
-        cursor: pointer;
-        font-weight: 650;
-      }
-      strong {
-        color: #ffe3a6;
-      }
-      blockquote {
-        margin: 1rem 0;
-        border-left: 3px solid #78dbb7;
-        padding-left: 1rem;
-      }
-      footer {
-        margin-top: 2rem;
-        flex-wrap: wrap;
-      }
-      a:focus-visible,
-      summary:focus-visible {
-        outline: 3px solid #ffe3a6;
-      }
-    </style>
+    <meta name="theme-color" content="#090d14" />
+    <meta
+      name="description"
+      content="Track agent assignments, inspect blockers and review the outputs your workers report."
+    />
+    <title>Agent operations | Vera Agent Desk</title>
+    <link rel="icon" href="mark.png" />
+    <link rel="stylesheet" href="marketing.css" />
   </head>
   <body>
-    <header>
-      <b>Vera Agent Desk</b><small>INTERACTIVE PRODUCT WALKTHROUGH</small>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="mast">
+      <div class="wrap bar">
+        <a class="brand" href="./"
+          ><img src="mark.png" alt="" />Vera Agent Desk</a
+        >
+        <nav class="nav" aria-label="Main navigation">
+          <a class="wide" href="./#workflow">Workflow</a
+          ><a class="wide" href="./#integrations">Integrations</a
+          ><a
+            class="button outline"
+            href="mailto:veraholdingshq@gmail.com?subject=Vera%20Agent%20Desk%20pilot"
+            >Discuss a pilot <span aria-hidden="true">↗</span></a
+          >
+        </nav>
+      </div>
     </header>
-    <main>
-      <h1>One price change. Three agents.</h1>
-      <p>
-        A catalog update is due before the storefront opens. Two prices
-        disagree. Follow the assignment from the first discrepancy to the final
-        handoff.
-      </p>
-      <small>FICTIONAL SCENARIO · SELECT A RUN TO INSPECT ITS EVIDENCE</small>
-      <details open>
-        <summary>09:08 · Inventory agent · Blocked</summary>
-        <p>
-          <strong>Needs a decision</strong> · SKU A17 lists at $185 in the
-          catalog and $205 in the storefront draft. The agent paused
-          publication.
-        </p>
-        <blockquote>
-          Output: “Two sources disagree. Identify the approved price before
-          publishing.”
-        </blockquote>
-        <p>
-          Operator action: assign the pricing agent to find the approved
-          revision.
-        </p>
-      </details>
-      <details>
-        <summary>09:12 · Pricing agent · Completed</summary>
-        <p>
-          The pricing agent matched the catalog to the approved revision and
-          returned the reference to the inventory team.
-        </p>
-        <blockquote>
-          Output: “Approved revision P17 lists $185. The storefront draft
-          references superseded revision P16.”
-        </blockquote>
-        <p>
-          Operator action: hand the revision reference to the publishing worker.
-        </p>
-      </details>
-      <details>
-        <summary>09:18 · Publishing worker · Completed</summary>
-        <p>
-          The worker reported a corrected draft. Its output identifies the SKU,
-          the agreed price and the revision used.
-        </p>
-        <blockquote>
-          Output: “Draft A17 updated to $185 against P17. Ready for release
-          review.”
-        </blockquote>
-        <p>
-          The run journal distinguishes a corrected draft from an actual public
-          release.
-        </p>
-      </details>
-      <h2>What would your team connect first?</h2>
-      <p>
-        Pick one repeatable assignment, one agent that can report events and one
-        result a reviewer is allowed to read. The pilot is designed to show the
-        job, the blocker and the handoff without copying a full prompt or
-        transcript.
-      </p>
+    <main id="main">
+      <section class="hero">
+        <div class="wrap hero-inner">
+          <div>
+            <p class="eyebrow">AI agent operations</p>
+            <h1>See where agent work stands.</h1>
+            <p class="lead">
+              Track assignments across runtimes, find the worker that needs a
+              decision, and read the result it handed back.
+            </p>
+            <div class="actions">
+              <a class="button" href="demo.html"
+                >Explore the walkthrough <span aria-hidden="true">→</span></a
+              ><a class="textlink" href="#integrations">View integrations</a>
+            </div>
+          </div>
+          <figure class="signal">
+            <figcaption class="technical meta">
+              <span>Agent activity</span><span>Illustrative signal map</span>
+            </figcaption>
+            <canvas data-signals aria-hidden="true"></canvas>
+            <div class="legend">
+              <span class="inventory">Inventory</span
+              ><span class="pricing">Pricing</span
+              ><span class="publisher">Publishing</span>
+            </div>
+          </figure>
+        </div>
+      </section>
+      <section class="section" id="workflow">
+        <div class="wrap split">
+          <div>
+            <p class="eyebrow">Inside the workspace</p>
+            <h2>Follow a blocked handoff.</h2>
+            <p>
+              Two prices for one SKU. Three workers involved. Open a run in this
+              fictional journal to see who found the discrepancy, who resolved
+              it, and what changed.
+            </p>
+          </div>
+          <div class="panel">
+            <div class="panelhead">
+              <span>Run journal</span><span class="meta">Sample / SKU A17</span>
+            </div>
+            <details class="entry" open>
+              <summary>
+                <time>09:08</time><strong>Inventory agent</strong
+                ><span class="chip wait">Blocked</span>
+              </summary>
+              <div class="detail">
+                <p>
+                  The catalog lists SKU A17 at $185. The storefront draft lists
+                  it at $205. The agent paused publication.
+                </p>
+                <blockquote>
+                  Two sources disagree. Identify the approved price before
+                  publishing.
+                </blockquote>
+              </div>
+            </details>
+            <details class="entry">
+              <summary>
+                <time>09:12</time><strong>Pricing agent</strong
+                ><span class="chip">Completed</span>
+              </summary>
+              <div class="detail">
+                <p>
+                  The pricing agent traced the catalog entry to the approved
+                  revision. The storefront draft was one revision behind.
+                </p>
+                <blockquote>
+                  Revision P17 lists $185. The storefront draft references P16.
+                </blockquote>
+              </div>
+            </details>
+            <details class="entry">
+              <summary>
+                <time>09:18</time><strong>Publishing worker</strong
+                ><span class="chip">Completed</span>
+              </summary>
+              <div class="detail">
+                <p>
+                  The publishing worker corrected the draft and returned it for
+                  release review.
+                </p>
+                <blockquote>
+                  Draft A17 updated to $185 against P17. Ready for release
+                  review.
+                </blockquote>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+      <section class="section" id="integrations">
+        <div class="wrap split">
+          <div>
+            <p class="eyebrow">Integrations</p>
+            <h2>Connect the runtime you use.</h2>
+            <p>
+              Give each worker its own reporting key. These adapters are
+              implemented in the technical preview and await validation in a
+              customer environment.
+            </p>
+          </div>
+          <dl class="integrations">
+            <div>
+              <dt>OpenAI Agents SDK</dt>
+              <dd>Run lifecycle and handoffs</dd>
+            </div>
+            <div>
+              <dt>LangChain & LangGraph</dt>
+              <dd>Async runs and selected results</dd>
+            </div>
+            <div>
+              <dt>Google ADK</dt>
+              <dd>Runner events and final summaries</dd>
+            </div>
+            <div>
+              <dt>Claude Code</dt>
+              <dd>Subagent starts and stops</dd>
+            </div>
+            <div>
+              <dt>Custom HTTP workers</dt>
+              <dd>Reported events and assignment polling</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+      <section class="section closeout">
+        <div class="wrap split">
+          <div>
+            <p class="eyebrow">Pilot access</p>
+            <h2>Bring one workflow.</h2>
+          </div>
+          <div>
+            <p>
+              Choose an assignment your team runs regularly. Identify the agent
+              that owns it and the output a reviewer should see. That’s enough
+              to scope a pilot.
+            </p>
+            <div class="actions">
+              <a
+                class="button"
+                href="mailto:veraholdingshq@gmail.com?subject=Vera%20Agent%20Desk%20pilot"
+                >Discuss your pilot ↗</a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
+    <script src="signals.js" defer></script>
     <footer>
-      <a href="mailto:veraholdingshq@gmail.com?subject=Agent%20Desk%20pilot"
-        >Discuss a pilot</a
-      ><span>A Vera Holdings product</span>
+      <div class="wrap foot">
+        <a href="https://www.veraholdings.xyz">A Vera Holdings product ↗</a
+        ><a
+          href="mailto:veraholdingshq@gmail.com?subject=Vera%20Agent%20Desk%20pilot"
+          >Contact the pilot team</a
+        >
+      </div>
     </footer>
   </body>
 </html>
