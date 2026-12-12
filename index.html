@@ -37,7 +37,7 @@
         <div class="wrap hero-inner">
           <div>
             <p class="eyebrow">Agent management for IT teams &amp; MSPs</p>
-            <h1>One dashboard for each workflow.</h1>
+            <h1>See where your agents’ work stands.</h1>
             <p class="lead">
               Group the agents you already run around a job your team owns. See
               who is working, what came back, and where someone needs to step
@@ -45,16 +45,25 @@
             </p>
             <div class="actions">
               <a class="button" href="#contact">Discuss your workflow →</a
-              ><a class="textlink" href="#workflow">Explore the dashboard</a>
+              ><a class="textlink" href="#workbench">Try a sample workflow</a>
             </div>
           </div>
           <section
             class="replay"
-            aria-label="Illustrative incident response workflow"
+            id="workbench"
+            aria-label="Interactive sample workspace"
           >
             <div class="replay-top">
-              <span>Incident response</span><small>Sample workflow</small>
+              <span>Workflow journal</span><small>Fictional workspace</small>
             </div>
+            <label class="scenario-picker" hidden>
+              <span>Workflow</span>
+              <select data-scenario>
+                <option value="incident">Incident response</option>
+                <option value="access">Bedrock access review</option>
+                <option value="catalog">Catalog pricing review</option>
+              </select>
+            </label>
             <div class="steps" role="group" aria-label="Choose a scene">
               <button type="button" aria-pressed="true">Intake</button
               ><button type="button" aria-pressed="false">Assign</button
@@ -79,7 +88,8 @@
             </div>
             <div class="replay-controls">
               <button type="button" class="next">Assign the check →</button
-              ><button type="button" class="play">▶ Play tour</button>
+              ><span class="scene-count" hidden>Step 1 of 4</span>
+              <button type="button" class="play">▶ Play tour</button>
             </div>
             <noscript
               ><p>
