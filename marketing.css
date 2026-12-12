@@ -827,3 +827,95 @@ summary strong {
     font-size: 16px;
   }
 }
+
+/* Marketing workbench and responsive product presentation. */
+html { scroll-padding-top: 1rem; }
+body { background: #08101a; }
+.mast {
+  background: #0a131d;
+  border-color: #253646;
+}
+.bar { min-height: 4.65rem; }
+.hero {
+  background:
+    radial-gradient(ellipse at 83% 16%, #244e59 0, transparent 55%),
+    radial-gradient(ellipse at 0 90%, #172a45 0, transparent 58%),
+    #0b1420;
+}
+.hero-inner { padding-block: clamp(2.2rem, 6vw, 6.1rem); }
+.hero h1 { max-width: 13ch; font-size: clamp(2.5rem, 5.35vw, 5.2rem); line-height: .97; font-weight: 620; text-wrap: balance; }
+.hero .lead { font-size: clamp(1rem, 1.5vw, 1.18rem); color: #ccd9e7; }
+.hero .button { min-height: 46px; border-radius: .65rem; }
+.replay {
+  border-radius: 1.15rem;
+  border-color: #4a6679;
+  background: linear-gradient(120deg, #172838, #101925 76%);
+  box-shadow: 0 28px 68px -26px #01090d, inset 0 0 0 1px #ffffff0b;
+}
+.replay-top {
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid #344b5b;
+}
+.replay-top span::before {
+  content: "";
+  display: inline-block;
+  width: .55rem;
+  height: .55rem;
+  margin-right: .55rem;
+  border-radius: 50%;
+  background: #a0efcf;
+}
+.replay-top small { text-align: right; }
+.scenario-picker {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: .8rem;
+  padding: .85rem 1.25rem;
+  color: #c0d4e4;
+  font-size: .85rem;
+  border-bottom: 1px solid #35485b;
+}
+.scenario-picker[hidden], .scene-count[hidden] { display: none; }
+.scenario-picker select {
+  min-width: 0;
+  min-height: 44px;
+  padding: .55rem .68rem;
+  border-radius: .5rem;
+  border: 1px solid #587186;
+  background: #101a27;
+  color: #f3f8fb;
+  font: inherit;
+}
+.steps { column-gap: .6rem; }
+.steps button {
+  min-width: 0;
+  min-height: 44px;
+  overflow-wrap: anywhere;
+}
+.steps button:hover, .play:hover { color: white; }
+.scene h2 { text-wrap: balance; }
+.scene dl { grid-template-columns: minmax(6rem, .8fr) minmax(0, 1fr); }
+.scene-count { font: 600 .72rem/1.4 Consolas, monospace; color: #bdcfe0; margin-inline-start: auto; }
+.replay-controls { flex-wrap: wrap; }
+.replay-controls button { min-height: 44px; }
+.replay-controls .play { margin-left: 0; }
+.section { padding-block: clamp(2.8rem, 6vw, 5.5rem); }
+.section h2 { font-size: clamp(2rem, 4vw, 3.55rem); max-width: 19ch; text-wrap: balance; }
+.section#screens { background: linear-gradient(130deg, #111f30, #0c1420); }
+.section#teams { background: #0c1722; }
+.productshot { border-radius: 1.1rem; }
+.closeout { background: radial-gradient(ellipse at 0 0, #1d3b3d, transparent 66%), #101a27; }
+@media (min-width: 851px) {
+  .hero-inner { grid-template-columns: .9fr 1.1fr; gap: clamp(1.8rem, 4vw, 4.3rem); }
+}
+@media (max-width: 600px) {
+  .bar { gap: .65rem; }
+  .brand { line-height: 1.13; }
+  .nav .button { text-align: center; min-height: 44px; }
+  .scenario-picker, .replay-top { padding-inline: .8rem; }
+  .steps { column-gap: .2rem; }
+  .steps button { font-size: .72rem; }
+  .replay-controls { gap: .3rem .5rem; }
+  .scene-count { margin-inline-start: 0; }
+}
