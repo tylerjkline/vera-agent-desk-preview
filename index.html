@@ -1,123 +1,42 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="theme-color" content="#090d14" />
-    <meta
-      name="description"
-      content="See which AI agents need help, check permissions, compare costs and review results."
-    />
-    <title>Manage AI agents, costs and access | Vera Agent Desk</title>
-    <link
-      rel="canonical"
-      href="https://www.veraholdings.xyz/sites/vera-agent-desk/"
-    />
-    <link rel="icon" href="mark.png" />
-    <link rel="stylesheet" href="marketing.css" />
-  </head>
-  <body>
-    <a class="skip" href="#main">Skip to content</a>
-    <header class="mast">
-      <div class="wrap bar">
-        <a class="brand" href="./"
-          ><img src="mark.png" alt="" />Vera Agent Desk</a
-        >
-        <nav class="nav" aria-label="Main navigation">
-          <a class="wide" href="./#workflow">Features</a
-          ><a class="wide" href="demo.html">Tour</a
-          ><a class="button outline" href="https://veraholdings.xyz/#agentdesk"
-            >Open workspace <span aria-hidden="true">↗</span></a
-          >
-        </nav>
-      </div>
-    </header>
-    <main id="main">
-      <section class="hero">
-        <div class="wrap hero-inner">
-          <div>
-            <p class="eyebrow">AI agent management</p>
-            <h1 data-desk-pilot>Know which AI agents need you.</h1>
-            <p class="lead">
-              See who is working, what each agent can access and where costs are rising.
-              Review a blocked task or a proposed change before the next step.
-            </p>
-            <div class="actions">
-              <a class="button" href="#contact">Discuss your team →</a
-              ><a class="textlink" href="#workbench">Try the interactive demo</a>
-            </div>
-          </div>
-          <section
-            class="replay"
-            id="workbench"
-            aria-label="Interactive sample workspace"
-          >
-            <div class="replay-top">
-              <span>Team activity</span><small>Fictional workspace</small>
-            </div>
-            <label class="scenario-picker" hidden>
-              <span>Example</span>
-              <select data-scenario>
-                <option value="incident">Incident response</option>
-                <option value="access">Permission review</option>
-                <option value="catalog">Catalog pricing review</option>
-              </select>
-            </label>
-            <div class="steps" role="group" aria-label="Choose a scene">
-              <button type="button" aria-pressed="true">Intake</button
-              ><button type="button" aria-pressed="false">Assign</button
-              ><button type="button" aria-pressed="false">Evidence</button
-              ><button type="button" aria-pressed="false">Handoff</button>
-            </div>
-            <div class="scene" aria-live="polite" aria-atomic="true">
-              <div class="owner">
-                <small>09:20 · Service Desk Triage</small><b>Blocked</b>
-              </div>
-              <h2>A backup receipt is missing</h2>
-              <p>
-                The service desk has an alert but no evidence the overnight
-                backup finished.
-              </p>
-              <dl>
-                <dt>Ticket</dt>
-                <dd>INC 2048</dd>
-                <dt>Last verified backup</dt>
-                <dd>01:00 UTC</dd>
-              </dl>
-            </div>
-            <div class="replay-controls">
-              <button type="button" class="next">Assign the check →</button
-              ><span class="scene-count" hidden>Step 1 of 4</span>
-              <button type="button" class="play">▶ Play tour</button>
-            </div>
-            <noscript
-              ><p>
-                <a href="demo.html">Read the permission change walkthrough</a>
-              </p></noscript
-            >
-          </section>
-        </div>
-      </section>
-      <section class="section" id="workflow">
-        <div class="wrap split">
-          <div><p class="eyebrow">Your team at a glance</p><h2>Start with the agent that needs help.</h2></div>
-          <div><h3>Work and results</h3><p>See the last reported result alongside current work. An earlier request can still need a reply even when an agent is idle.</p>
-          <h3>Permissions</h3><p>Compare approved tools with what you observed. Record a requested change and check the result before marking it complete.</p>
-          <h3>Costs</h3><p>Compare imported costs with monthly limits. Find failed runs and investigate where spending increased.</p>
-          <a class="textlink" href="demo.html">Take a guided tour</a></div>
-        </div>
-      </section>
-      <section class="section closeout" id="contact">
-        <div class="wrap split">
-          <div>
-            <p class="eyebrow">Talk to Vera</p>
-            <h2>Which agents do you manage?</h2>
-            <p>
-              Tell us which agents are involved and what you need to see or
-              control. The Vera Agent Desk team will follow up by email.
-            </p>
-          </div>
-          <!-- inquiry:start -->
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vera Agent Desk | Manage AI agents, assignments and costs</title>
+<meta name="description" content="Manage AI agents across providers. Follow assignments in Team Room, review results, compare permissions and check spending. Try a sample team.">
+<link rel="canonical" href="https://www.veraholdings.xyz/sites/vera-agent-desk/">
+<link rel="icon" href="mark.png"><link rel="stylesheet" href="marketing.css"><script defer src="signals.js"></script>
+</head><body data-agent-product>
+<a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap"><a class="brand" href="./"><img src="mark.png" alt="" width="36" height="36">Vera <b>Agent Desk</b></a>
+<div class="links"><a href="./#product">Product</a><a href="./#agents">Compatibility</a><a href="demo.html">Demo</a></div>
+<a class="outline" href="https://veraholdings.xyz/#agentdesk">Sign in ↗</a></nav></header>
+<main id="main">
+<section class="lead wrap">
+<div><div class="label">AI team management</div>
+<h1>One desk for <em>every agent.</em></h1>
+<p>See who’s working, what’s blocked and which results need your approval. Keep agents from different tools on the same team.</p>
+<div class="links actions"><a class="button" href="#contact">Talk to Vera ↗</a><a href="demo.html">Try a sample team →</a></div>
+</div><section id="workbench" class="demo" aria-label="Interactive example team">
+<div class="top"><span><i></i> Northline Studio</span><small>Fictional team</small><button id="restart">Reset</button></div>
+<div class="tabs" role="group" aria-label="Explore the dashboard"><button data-tab="0" aria-pressed="true">Manage agents</button><button data-tab="1">Team Room</button><button data-tab="2">Assignments</button></div>
+<div id="stage" aria-live="polite"><p>Choose an agent, check its work and decide what to do next.</p></div>
+<div class="bottom"><span>Interactive example</span><span>No live actions</span></div>
+</section></section>
+<section class="band" id="product"><div class="wrap">
+<div class="label">Inside Agent Desk</div><h2>From the first question<br>to the final decision.</h2>
+<div class="features">
+<article><span>01 / TEAM ROOM</span><h3>Keep the conversation with the work.</h3><p>Post a question, record a decision or jump from a status update to the assignment behind it. Filter by agent when you need the whole story.</p></article>
+<article><span>02 / ASSIGNMENTS</span><h3>Know where to step in.</h3><p>Compare workloads, set a priority and define what counts as done. Review a result, request changes or pause an assignment.</p></article>
+<article><span>03 / OVERSIGHT</span><h3>Check access and spending.</h3><p>Compare recorded permissions with approved tools. Look into failed runs and see how imported costs compare with monthly limits.</p></article>
+</div></div></section>
+<section id="agents" class="wrap split section"><div><div class="label">Compatibility</div>
+<h2>Bring the agents you already use.</h2><p>Add an agent by name or import a roster. Work with a chat assistant, a coding agent or your own automation. Choose a tool to see how the handoff works.</p></div>
+<div class="bridge"><div id="providers" role="group" aria-label="Choose an agent type"></div>
+<div aria-live="polite"><h3 id="providerName">Choose an agent</h3><p id="method"></p></div>
+<small>Hand off work manually or adapt your own software to the task file format. Agent Desk does not sign in to these services, send work automatically or change external permissions.</small></div></section>
+<section class="wrap section review"><div class="label">Independent review</div><h2>Give a second reviewer a say.</h2><p>Ask for a summary of saved activity. One AI reviewer proposes the calculation. A second checks it independently. A temporary approval covers one local calculation and expires after five minutes.</p><a href="demo.html">Explore the dashboard →</a></section>
+<section id="contact"><div class="wrap split section"><div><div class="label">Talk to Vera</div><h2>Which agents are on your team?</h2><p>Tell us about one task, who handles it and where you lose track. We’ll discuss how Agent Desk could fit your team.</p></div>
+<!-- inquiry:start -->
           <div class="inquiry-link">
             <a
               class="button"
@@ -126,19 +45,4 @@
             >
           </div>
           <!-- inquiry:end -->
-          
-        </div>
-      </section>
-    </main>
-
-    <footer>
-      <div class="wrap foot">
-        <a href="https://www.veraholdings.xyz">A Vera Holdings product ↗</a
-        ><a href="https://www.veraholdings.xyz/sites/vera-agent-desk/#contact"
-          >Contact Vera</a
-        >
-      </div>
-    </footer>
-    <script src="signals.js" defer></script>
-  </body>
-</html>
+          </div></section></main><footer class="wrap"><a href="https://www.veraholdings.xyz">Vera Holdings ↗</a><a href="https://www.veraholdings.xyz/privacy#measurement">Privacy</a><a href="./#contact">Contact Vera</a></footer></body></html>

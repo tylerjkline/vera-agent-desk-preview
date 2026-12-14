@@ -1,42 +1,21 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="theme-color" content="#090d14" />
-    <meta
-      name="description"
-      content="Learn how to review agent work and permissions."
-    />
-    <title>Product tour | Vera Agent Desk</title>
-    <link
-      rel="canonical"
-      href="https://www.veraholdings.xyz/sites/vera-agent-desk/demo.html"
-    />
-    <link rel="icon" href="mark.png" />
-    <link rel="stylesheet" href="marketing.css" />
-  </head>
-  <body>
-    <a class="skip" href="#main">Skip to content</a>
-    <header class="mast">
-      <div class="wrap bar">
-        <a class="brand" href="./"
-          ><img src="mark.png" alt="" />Vera Agent Desk</a
-        >
-        <nav class="nav" aria-label="Main navigation">
-          <a class="wide" href="./#workflow">Features</a
-          ><a class="wide" href="./#contact">Contact</a
-          ><a class="button outline" href="https://veraholdings.xyz/#agentdesk"
-            >Open workspace <span aria-hidden="true">↗</span></a
-          >
-        </nav>
-      </div>
-    </header>
-    <main id="main">
-      <section class="section"><div class="wrap split">
-      <div><p class="eyebrow">Guided tour</p><h1>Meet your agents.</h1><a class="button" href="./#workbench">Try the interactive demo</a></div>
-      <div><h2>1. Pick a team</h2><p>In Agent Desk, open a saved team or choose Try an example. The example uses fictional records.</p>
-      <h2>2. Check the roster</h2><p>Choose an agent to check its owner, approved tools, recent activity and monthly spending. Use the filters to find agents with unresolved issues.</p>
-      <h2>3. Review a change</h2><p>Compare recorded permissions with observed access. Request a correction and verify it against a new report from the service. Recording the request does not change the service.</p>
-      <h2>4. Review outcomes</h2><p>Choose View costs to inspect failed or delayed runs. Open More tools for incident reviews and independent checks.</p>
-      <a class="textlink" href="./#contact">Talk to Vera</a></div></div></section></main></body></html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vera Agent Desk | Interactive demo</title>
+<meta name="description" content="Manage AI agents across providers. Follow assignments in Team Room, review results, compare permissions and check spending. Try a sample team.">
+<link rel="canonical" href="https://www.veraholdings.xyz/sites/vera-agent-desk/demo.html">
+<link rel="icon" href="mark.png"><link rel="stylesheet" href="marketing.css"><script defer src="signals.js"></script>
+</head><body data-agent-product>
+<a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap"><a class="brand" href="./"><img src="mark.png" alt="" width="36" height="36">Vera <b>Agent Desk</b></a>
+<div class="links"><a href="./#product">Product</a><a href="./#agents">Compatibility</a><a href="demo.html">Demo</a></div>
+<a class="outline" href="https://veraholdings.xyz/#agentdesk">Sign in ↗</a></nav></header>
+<main id="main">
+<section class="wrap lead tour"><div><div class="label">Try the product</div><h1>Take a seat at <em>the desk.</em></h1>
+<p>Choose Atlas, read its result and decide whether the work is ready. Then open Team Room to see your decision in the timeline.</p>
+<p>The team is fictional. Refreshing clears your changes.</p><a class="button" href="./#contact">Talk to Vera ↗</a></div><section id="workbench" class="demo" aria-label="Interactive example team">
+<div class="top"><span><i></i> Northline Studio</span><small>Fictional team</small><button id="restart">Reset</button></div>
+<div class="tabs" role="group" aria-label="Explore the dashboard"><button data-tab="0" aria-pressed="true">Manage agents</button><button data-tab="1">Team Room</button><button data-tab="2">Assignments</button></div>
+<div id="stage" aria-live="polite"><p>Choose an agent, check its work and decide what to do next.</p></div>
+<div class="bottom"><span>Interactive example</span><span>No live actions</span></div>
+</section></section></main><footer class="wrap"><a href="https://www.veraholdings.xyz">Vera Holdings ↗</a><a href="https://www.veraholdings.xyz/privacy#measurement">Privacy</a><a href="./#contact">Contact Vera</a></footer></body></html>
