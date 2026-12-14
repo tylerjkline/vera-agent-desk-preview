@@ -6,9 +6,9 @@
     <meta name="theme-color" content="#090d14" />
     <meta
       name="description"
-      content="Follow an illustrative Bedrock execution role boundary change from enrolled agent to AWS readback."
+      content="Learn how to review agent work and permissions."
     />
-    <title>Bedrock permission walkthrough | Vera Agent Desk</title>
+    <title>Product tour | Vera Agent Desk</title>
     <link
       rel="canonical"
       href="https://www.veraholdings.xyz/sites/vera-agent-desk/demo.html"
@@ -24,199 +24,19 @@
           ><img src="mark.png" alt="" />Vera Agent Desk</a
         >
         <nav class="nav" aria-label="Main navigation">
-          <a class="wide" href="./#workflow">Workflow</a
-          ><a class="wide" href="./#integrations">Integrations</a
-          ><a class="button outline" href="https://www.veraholdings.xyz/sites/vera-agent-desk/#contact"
-            >Contact Vera <span aria-hidden="true">↗</span></a
+          <a class="wide" href="./#workflow">Features</a
+          ><a class="wide" href="./#contact">Contact</a
+          ><a class="button outline" href="https://veraholdings.xyz/#agentdesk"
+            >Open workspace <span aria-hidden="true">↗</span></a
           >
         </nav>
       </div>
     </header>
-    <main class="wrap" id="main">
-      <section class="demo-title">
-        <p class="eyebrow">Sample workflow · Release readiness</p>
-        <h1>Return an agent to review access.</h1>
-        <p class="lead">
-          Maintenance is complete. The platform team wants its service agent
-          back on the approved Review profile. Follow the change from request to
-          confirmation in this sample workflow.
-        </p>
-      </section>
-      <p class="replay-link">
-        <a href="incident-replay.gif">Watch the permission change replay ↗</a>
-      </p>
-      <figure class="productshot demoshot">
-        <a href="assignment.webp"
-          ><img
-            src="assignment.webp"
-            width="1275"
-            height="1013"
-            alt="Permissions editor for an existing Bedrock agent."
-        /></a>
-        <figcaption>
-          <span>Permissions editor · Illustrative data</span
-          ><a href="assignment.webp">Full size ↗</a>
-        </figcaption>
-      </figure>
-      <div class="demo-body">
-        <div class="panel">
-          <div class="panelhead">
-            <span>Change record</span
-            ><span class="meta">Sample / dedicated role</span>
-          </div>
-          <details class="entry" open>
-            <summary>
-              <time>09:20</time><strong>Find the deployed agent</strong
-              ><span class="chip">Observed</span>
-            </summary>
-            <div class="detail">
-              <p>
-                The customer’s Bedrock service agent already runs in production.
-                Its connector reports the boundary on its dedicated execution
-                role.
-              </p>
-              <blockquote>
-                Runtime: Amazon Bedrock. Observed profile: Operations.
-              </blockquote>
-            </div>
-          </details>
-          <details class="entry">
-            <summary>
-              <time>09:21</time><strong>Choose an approved boundary</strong
-              ><span class="chip">Selected</span>
-            </summary>
-            <div class="detail">
-              <p>
-                The maintenance window is over. The operator selects the
-                customer’s narrower Review profile for this agent’s role.
-              </p>
-              <blockquote>Current: Operations. Requested: Review.</blockquote>
-            </div>
-          </details>
-          <details class="entry">
-            <summary>
-              <time>09:22</time><strong>Wait for the provider</strong
-              ><span class="chip">Pending</span>
-            </summary>
-            <div class="detail">
-              <p>
-                The connector checks the alias, role and approved policy
-                version, then requests the boundary change in the customer’s AWS
-                account.
-              </p>
-              <blockquote>
-                Target: Dedicated agent role. Change request: Pending readback.
-              </blockquote>
-            </div>
-          </details>
-          <details class="entry">
-            <summary>
-              <time>09:23</time><strong>Confirm the attached boundary</strong
-              ><span class="chip">Verified</span>
-            </summary>
-            <div class="detail">
-              <p>
-                The connector reads the role again and finds Review attached.
-                The change record keeps the requested profile and observed
-                outcome.
-              </p>
-              <blockquote>
-                Requested profile: Review. Observed profile: Review · 09:23.
-              </blockquote>
-            </div>
-          </details>
-        </div>
-        <details class="tech-details">
-          <summary>Technical details of the AWS confirmation</summary>
-          <p>
-            It records which permissions boundary AWS reported on the dedicated
-            role at that moment. The boundary caps identity-based permissions;
-            actual access also depends on IAM policies, resource policies and
-            organization controls. Separate Lambda execution roles have their
-            own permissions.
-          </p>
-          <p>
-            The customer administrator verifies that the role is exclusive to
-            the enrolled agent and approves the available boundary policies. AWS
-            credentials stay in the customer’s environment.
-          </p>
-        </details>
-        <section class="demo-title" id="business">
-          <p class="eyebrow">Business operations example</p>
-          <h2>Reconcile a pricing discrepancy.</h2>
-          <p>
-            The same journal can track a catalog correction from the first
-            conflicting price to a revised draft.
-          </p>
-        </section>
-        <div class="panel">
-          <div class="panelhead">
-            <span>Run journal</span><span class="meta">Sample / SKU A17</span>
-          </div>
-          <details class="entry" open>
-            <summary>
-              <time>09:20</time><strong>Inventory agent</strong
-              ><span class="chip wait">Blocked</span>
-            </summary>
-            <div class="detail">
-              <p>
-                The catalog lists SKU A17 at $185. The storefront draft lists it
-                at $205. The agent paused publication.
-              </p>
-              <blockquote>
-                Two sources disagree. Identify the approved price before
-                publishing.
-              </blockquote>
-            </div>
-          </details>
-          <details class="entry">
-            <summary>
-              <time>09:23</time><strong>Pricing agent</strong
-              ><span class="chip">Completed</span>
-            </summary>
-            <div class="detail">
-              <p>
-                The pricing agent traced the catalog entry to the approved
-                revision. The storefront draft was one revision behind.
-              </p>
-              <blockquote>
-                Revision P17 lists $185. The storefront draft references P16.
-              </blockquote>
-            </div>
-          </details>
-          <details class="entry">
-            <summary>
-              <time>09:25</time><strong>Publishing worker</strong
-              ><span class="chip">Completed</span>
-            </summary>
-            <div class="detail">
-              <p>
-                The publishing worker corrected the draft and returned it for
-                release review.
-              </p>
-              <blockquote>
-                Draft A17 updated to $185 against P17. Ready for release review.
-              </blockquote>
-            </div>
-          </details>
-        </div>
-        <div class="actions">
-          <a
-            class="button"
-            href="https://www.veraholdings.xyz/sites/vera-agent-desk/#contact"
-            >Discuss a similar workflow ↗</a
-          ><a class="textlink" href="./#integrations">Explore integrations</a
-          ><a class="textlink" href="./#screens">See the console screenshots</a>
-        </div>
-      </div>
-    </main>
-    <footer>
-      <div class="wrap foot">
-        <a href="https://www.veraholdings.xyz">A Vera Holdings product ↗</a
-        ><a href="https://www.veraholdings.xyz/sites/vera-agent-desk/#contact"
-          >Contact the pilot team</a
-        >
-      </div>
-    </footer>
-  </body>
-</html>
+    <main id="main">
+      <section class="section"><div class="wrap split">
+      <div><p class="eyebrow">Guided tour</p><h1>Meet your agents.</h1><a class="button" href="./#workbench">Try the interactive demo</a></div>
+      <div><h2>1. Pick a team</h2><p>In Agent Desk, open a saved team or choose Try an example. The example uses fictional records.</p>
+      <h2>2. Check the roster</h2><p>Choose an agent to check its owner, approved tools, recent activity and monthly spending. Use the filters to find agents with unresolved issues.</p>
+      <h2>3. Review a change</h2><p>Compare recorded permissions with observed access. Request a correction and verify it against a new report from the service. Recording the request does not change the service.</p>
+      <h2>4. Review outcomes</h2><p>Choose View costs to inspect failed or delayed runs. Open More tools for incident reviews and independent checks.</p>
+      <a class="textlink" href="./#contact">Talk to Vera</a></div></div></section></main></body></html>

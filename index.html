@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#090d14" />
     <meta
       name="description"
-      content="Manage your existing agent fleet, inspect reported activity, and switch approved IAM permissions boundaries for enrolled Bedrock agents."
+      content="See which AI agents need help, check permissions, compare costs and review results."
     />
     <title>Manage AI agents, costs and access | Vera Agent Desk</title>
     <link
@@ -24,10 +24,10 @@
           ><img src="mark.png" alt="" />Vera Agent Desk</a
         >
         <nav class="nav" aria-label="Main navigation">
-          <a class="wide" href="./#workflow">Workflow</a
-          ><a class="wide" href="./#integrations">Integrations</a
-          ><a class="button outline" href="https://www.veraholdings.xyz/sites/vera-agent-desk/#contact"
-            >Contact Vera <span aria-hidden="true">↗</span></a
+          <a class="wide" href="./#workflow">Features</a
+          ><a class="wide" href="demo.html">Tour</a
+          ><a class="button outline" href="https://veraholdings.xyz/#agentdesk"
+            >Open workspace <span aria-hidden="true">↗</span></a
           >
         </nav>
       </div>
@@ -53,13 +53,13 @@
             aria-label="Interactive sample workspace"
           >
             <div class="replay-top">
-              <span>Workflow journal</span><small>Fictional workspace</small>
+              <span>Team activity</span><small>Fictional workspace</small>
             </div>
             <label class="scenario-picker" hidden>
-              <span>Workflow</span>
+              <span>Example</span>
               <select data-scenario>
                 <option value="incident">Incident response</option>
-                <option value="access">Bedrock access review</option>
+                <option value="access">Permission review</option>
                 <option value="catalog">Catalog pricing review</option>
               </select>
             </label>
@@ -100,176 +100,18 @@
       </section>
       <section class="section" id="workflow">
         <div class="wrap split">
-          <div>
-            <p class="eyebrow">Workflow dashboards</p>
-            <h2>A shared view of the job.</h2>
-            <p>
-              Name a dashboard for the work and choose the agents involved. Open
-              an agent to inspect its assignment, latest report and evidence.
-              Give the next step to the right worker from the same workspace.
-            </p>
-          </div>
-          <figure class="productshot">
-            <a href="fleet.webp"
-              ><img
-                src="fleet.webp"
-                width="1980"
-                height="1395"
-                alt="Agent inventory showing enrolled runtimes and reported work."
-            /></a>
-            <figcaption>
-              <span>Agent inventory · Sample workspace</span
-              ><a href="fleet.webp">Full size ↗</a>
-            </figcaption>
-          </figure>
-        </div>
-      </section>
-      <section class="section" id="screens">
-        <div class="wrap">
-          <p class="eyebrow">Console screenshots · Sample data</p>
-          <h2>See the evidence behind the status.</h2>
-          <div class="screenpair">
-            <figure class="productshot">
-              <a href="journal.webp"
-                ><img
-                  loading="lazy"
-                  src="journal.webp"
-                  width="1275"
-                  height="1013"
-                  alt="Individual agent run with timestamped progress and reported evidence."
-              /></a>
-              <figcaption>
-                <div>
-                  <h3>Read the run evidence</h3>
-                  <p>
-                    Open the agent’s journal to see what it reported and when a
-                    decision became necessary.
-                  </p>
-                </div>
-                <a href="journal.webp" aria-label="Open full-size run journal"
-                  >↗</a
-                >
-              </figcaption>
-            </figure>
-            <figure class="productshot">
-              <a href="assignment.webp"
-                ><img
-                  loading="lazy"
-                  src="assignment.webp"
-                  width="1275"
-                  height="1013"
-                  alt="Runtime permission editor for a paired Bedrock agent."
-              /></a>
-              <figcaption>
-                <div>
-                  <h3>Change the runtime boundary</h3>
-                  <p>
-                    Inspect the observed profile, choose a customer-approved
-                    alternative, and track the request through provider
-                    readback.
-                  </p>
-                </div>
-                <a
-                  href="assignment.webp"
-                  aria-label="Open full-size permission editor"
-                  >↗</a
-                >
-              </figcaption>
-            </figure>
-          </div>
-        </div>
-      </section>
-      <section class="section" id="teams">
-        <div class="wrap split">
-          <div>
-            <p class="eyebrow">Example dashboards</p>
-            <h2>Organize work the way your team does.</h2>
-          </div>
-          <dl class="integrations">
-            <div>
-              <dt>Incident response</dt>
-              <dd>
-                Bring triage, investigation and incident updates together for
-                the duty engineer.
-              </dd>
-            </div>
-            <div>
-              <dt>Release readiness</dt>
-              <dd>
-                Review change evidence and see which check still needs an owner.
-              </dd>
-            </div>
-            <div>
-              <dt>Customer operations</dt>
-              <dd>
-                Follow a pricing exception through research and correction using
-                reported agent outputs.
-                <a href="demo.html#business">See the example</a>
-              </dd>
-            </div>
-          </dl>
-        </div>
-      </section>
-      <section class="section" id="integrations">
-        <div class="wrap split">
-          <div>
-            <p class="eyebrow">Connections</p>
-            <h2>Bring your existing agents.</h2>
-            <p>
-              Connect agents that report activity. Selected integrations can
-              also change an agent’s tools or access profile. Customer runtime
-              validation is pending.
-            </p>
-          </div>
-          <details class="tech-details">
-            <summary>View supported connections</summary>
-            <dl class="integrations">
-              <div>
-                <dt>Amazon Bedrock</dt>
-                <dd>
-                  Dedicated execution role · Observe its attached boundary and
-                  request a switch among approved profiles.
-                </dd>
-              </div>
-              <div>
-                <dt>Customer Python agents</dt>
-                <dd>
-                  Tool permissions · Choose which registered tools the runtime
-                  can call. Inspect the active profile after a change.
-                </dd>
-              </div>
-              <div>
-                <dt>OpenAI Agents SDK</dt>
-                <dd>Reporting · Run lifecycle and handoffs</dd>
-              </div>
-              <div>
-                <dt>LangChain &amp; LangGraph</dt>
-                <dd>Reporting · Async runs and selected results</dd>
-              </div>
-              <div>
-                <dt>Google ADK</dt>
-                <dd>Reporting · Runner events and final summaries</dd>
-              </div>
-              <div>
-                <dt>Claude Code</dt>
-                <dd>Reporting · Subagent starts and stops</dd>
-              </div>
-              <div>
-                <dt>Custom HTTP workers</dt>
-                <dd>
-                  Reporting · Progress, blockers and results; optional
-                  assignment polling
-                </dd>
-              </div>
-            </dl>
-          </details>
+          <div><p class="eyebrow">Your team at a glance</p><h2>Start with the agent that needs help.</h2></div>
+          <div><h3>Work and results</h3><p>See the last reported result alongside current work. An earlier request can still need a reply even when an agent is idle.</p>
+          <h3>Permissions</h3><p>Compare approved tools with what you observed. Record a requested change and check the result before marking it complete.</p>
+          <h3>Costs</h3><p>Compare imported costs with monthly limits. Find failed runs and investigate where spending increased.</p>
+          <a class="textlink" href="demo.html">Take a guided tour</a></div>
         </div>
       </section>
       <section class="section closeout" id="contact">
         <div class="wrap split">
           <div>
             <p class="eyebrow">Talk to Vera</p>
-            <h2>What workflow would you start with?</h2>
+            <h2>Which agents do you manage?</h2>
             <p>
               Tell us which agents are involved and what you need to see or
               control. The Vera Agent Desk team will follow up by email.
@@ -293,7 +135,7 @@
       <div class="wrap foot">
         <a href="https://www.veraholdings.xyz">A Vera Holdings product ↗</a
         ><a href="https://www.veraholdings.xyz/sites/vera-agent-desk/#contact"
-          >Contact the pilot team</a
+          >Contact Vera</a
         >
       </div>
     </footer>

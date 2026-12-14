@@ -51,20 +51,12 @@ const scenarios = {
     ],
   },
   access: {
-    steps: ["Observe", "Choose", "Request", "Read back"],
+    steps: ["Check","Request","Confirm","Review"],
     scenes: [
-      ["09:20 · Platform operator", "Observed", "Find the agent’s attached boundary",
-        "The enrolled agent’s dedicated execution role reports the Operations boundary.",
-        "Runtime", "Amazon Bedrock", "Observed boundary", "Operations", "Review the approved profile →"],
-      ["09:21 · Platform operator", "Selected", "Choose the approved Review profile",
-        "With maintenance complete, the operator selects the customer’s Review boundary for this role.",
-        "Current boundary", "Operations", "Requested boundary", "Review", "Inspect the request →"],
-      ["09:22 · Customer connector", "Pending", "The request waits for provider readback",
-        "The connector checks the alias, dedicated role and approved policy version, then requests the boundary change.",
-        "Target", "Dedicated execution role", "Confirmation", "Pending readback", "Read the provider result →"],
-      ["09:23 · Customer connector", "Verified", "AWS reports the Review boundary attached",
-        "The change record keeps the requested profile and the observed boundary on the dedicated role.",
-        "Requested", "Review", "Observed", "Review", "Start again ↺"],
+      ["09:20 - Catalog assistant","Needs review","A tool is missing from the approved list","The latest report shows an editing tool. This agent only needs to read prices.","Approved","Read prices","Observed","Read and edit","Request a correction"],
+      ["09:21 - Team lead","Requested","Ask the owner to remove editing","The proposed change stays open until someone checks the service.","Owner","Jordan","Change","Remove editing","Check the result"],
+      ["09:25 - Team lead","Checking","Compare the new report","Jordan removed editing in the service and supplied an updated access report.","Approved","Read prices","New report","Read prices","Review the record"],
+      ["09:30 - Reviewer","Verified","The report matches the approved tools","The team can see who checked the change and what they reviewed.","Agent","Catalog assistant","Result","Read only","Start again"]
     ],
   },
   catalog: {
