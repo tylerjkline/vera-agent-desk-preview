@@ -60,7 +60,7 @@
     const methods={
       chat:"Copy the task and its completion criteria into a conversation. Record the reply as a result or blocker, then review it in Agent Desk.",
       code:"Give the coding agent a downloaded task file. Ask it to fill out the reply object with its result and test notes. Paste the reply into the matching assignment for review.",
-      api:"Use your own adapter to read the task file. Keep the assignment ID, version and agent name intact. Return a status and note for an operator to import."
+      api:"Run the Python adapter beside your agent, or use the HTTP API. It checks for saved assignments, sends progress and returns a result for review. You control which tools the agent can request."
     };
     const choose=i=>{
       const [name,type]=groups[i];
